@@ -21,3 +21,4 @@
 - [ ] Não usei `any` no TypeScript
 - [ ] Usei CSS Modules com classes em `camelCase` e apenas variáveis `var(--...)` de `src/styles/tokens.css` (sem cores/fontes soltas)
 - [ ] Usei HTML semântico (`button`, `a`, `header`, `main`, `label`), adicionei `alt` nas imagens, verifiquei foco por teclado e conferi que o botão do VLibras não cobre nenhum CTA no celular
+- [ ] Testei a alteração com fonte aumentada (125%+) e em modo de alto contraste / daltonismo sem cortar texto nem depender apenas de cor

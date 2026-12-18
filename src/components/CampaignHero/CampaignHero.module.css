@@ -1,0 +1,209 @@
+/* Estilos da seção principal usando exclusivamente tokens de src/styles/tokens.css */
+
+.section {
+  scroll-margin-top: var(--header-scroll-offset);
+  background-color: var(--color-bg-canvas);
+  border-bottom: var(--border-width-thin) solid var(--color-divider);
+  padding: var(--space-8) 0 var(--space-12);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.contentCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.overline {
+  margin-bottom: var(--space-2);
+  color: var(--color-secondary);
+  font-size: var(--font-size-overline);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-overline);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+}
+
+.title {
+  margin-bottom: var(--space-4);
+  color: var(--color-heading);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-h1);
+  overflow-wrap: break-word;
+}
+
+.subtitle {
+  max-width: var(--measure-text-wide);
+  margin-bottom: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Link âncora secundário contornado em Terracota (inspirado no hero da identidade de marca) */
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch-min);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-width-medium) solid var(--color-secondary);
+  background-color: var(--color-surface);
+  color: var(--color-secondary);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-label-md);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.secondaryCta:hover {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.secondaryCta:active {
+  background-color: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+  color: var(--color-on-secondary);
+}
+
+/* Painel escuro de campanha inspirado na seção 07 de identidade de Marca.svg */
+.campaignPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface-brand-dark);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  color: var(--color-on-brand-dark);
+  overflow: hidden;
+}
+
+.panelBody {
+  padding: var(--space-6);
+}
+
+.panelTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.panelTag {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-label-sm);
+}
+
+.panelTitle {
+  margin-bottom: var(--space-4);
+  color: var(--color-on-brand-dark);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h3);
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+}
+
+.serviceItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-on-brand-dark);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.checkIcon {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: var(--space-1);
+}
+
+.panelNote {
+  margin-bottom: 0;
+  padding-top: var(--space-4);
+  border-top: var(--border-width-thin) solid var(--color-border-interactive);
+  color: var(--color-on-brand-dark-muted);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.panelBottomBar {
+  height: var(--space-2);
+  background-color: var(--color-secondary);
+}
+
+@media (min-width: 56rem) {
+  .section {
+    padding: var(--space-12) 0 var(--space-16);
+  }
+
+  .container {
+    padding: 0 var(--space-6);
+  }
+
+  .grid {
+    grid-template-columns: 1.25fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .contentCard,
+  .panelBody {
+    padding: var(--space-8);
+  }
+
+  .title {
+    font-size: var(--font-size-display);
+    line-height: var(--line-height-display);
+  }
+}

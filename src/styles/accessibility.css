@@ -1,0 +1,457 @@
+/* ==========================================================================
+   Modos de acessibilidade visual — Agenda Tacaratu
+   Importado em src/main.tsx DEPOIS de tokens.css e global.css.
+
+   REGRA OBRIGATÓRIA:
+   - NUNCA use CSS filter (grayscale, hue-rotate, invert, url(#svg)) em <html>
+     ou <body>, pois quebra elementos position: fixed (como VLibras e modais).
+   - Toda adaptação visual acontece exclusivamente via variáveis CSS semânticas.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ESCALA DE FONTE EM PERCENTUAL (preserva o zoom nativo do navegador)
+   -------------------------------------------------------------------------- */
+html[data-font-scale='90'] {
+  font-size: 90%;
+}
+
+html[data-font-scale='100'] {
+  font-size: 100%;
+}
+
+html[data-font-scale='112.5'] {
+  font-size: 112.5%;
+}
+
+html[data-font-scale='125'] {
+  font-size: 125%;
+}
+
+html[data-font-scale='137.5'] {
+  font-size: 137.5%;
+}
+
+/* --------------------------------------------------------------------------
+   2. MODOS DE ALTO CONTRASTE (meta >= 7:1 AAA sempre que possível)
+   -------------------------------------------------------------------------- */
+html[data-contrast='alto-claro'] {
+  --color-bg-canvas: #ffffff;
+  --color-bg-warm: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f5f5f5;
+  --color-surface-brand-dark: #000000;
+  --color-on-brand-dark: #ffffff;
+  --color-on-brand-dark-muted: #f5f5f5;
+  --color-divider: #000000;
+  --color-border-subtle: #000000;
+  --color-border-interactive: #000000;
+
+  --color-heading: #000000;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1a1a1a;
+
+  --color-primary: #003a8c;
+  --color-primary-hover: #002766;
+  --color-primary-active: #001a4d;
+  --color-primary-text: #003a8c;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #6b1d00;
+  --color-secondary-hover: #4d1400;
+  --color-secondary-active: #330d00;
+  --color-on-secondary: #ffffff;
+
+  --color-accent: #ffbf00;
+  --color-on-accent: #000000;
+
+  --color-azul-50: #e6f0ff;
+  --color-azul-100: #cce0ff;
+  --color-azul-900: #000000;
+
+  --color-focus: #000000;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+
+  --color-success-bg: #e6f7ed;
+  --color-success: #0b4f26;
+  --color-success-text-accessible: #0b4f26;
+  --color-warning-bg: #fff5d6;
+  --color-warning: #5c3600;
+  --color-error-bg: #ffe6e6;
+  --color-error: #8c0000;
+  --color-info-bg: #e6f0ff;
+  --color-info: #003a8c;
+
+  --color-disabled-bg: #e5e5e5;
+  --color-disabled-border: #595959;
+  --color-disabled-text: #404040;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+html[data-contrast='alto-claro'] a {
+  text-decoration: underline;
+}
+
+html[data-contrast='alto-escuro'] {
+  --color-bg-canvas: #0d0d0d;
+  --color-bg-warm: #141414;
+  --color-surface: #171717;
+  --color-surface-subtle: #222222;
+  --color-surface-brand-dark: #1f2937;
+  --color-on-brand-dark: #ffffff;
+  --color-on-brand-dark-muted: #e5e7eb;
+  --color-divider: #8c8c8c;
+  --color-border-subtle: #a3a3a3;
+  --color-border-interactive: #e5e5e5;
+
+  --color-heading: #ffffff;
+  --color-text-primary: #f5f7fa;
+  --color-text-secondary: #d6dbe2;
+
+  --color-primary: #7dd3fc;
+  --color-primary-hover: #bae6fd;
+  --color-primary-active: #e0f2fe;
+  --color-primary-text: #7dd3fc;
+  --color-on-primary: #0d0d0d;
+
+  --color-secondary: #ffd166;
+  --color-secondary-hover: #ffe08a;
+  --color-secondary-active: #ffedb3;
+  --color-on-secondary: #0d0d0d;
+
+  --color-accent: #ffd166;
+  --color-on-accent: #0d0d0d;
+
+  --color-azul-50: #1b2838;
+  --color-azul-100: #24364d;
+  --color-azul-900: #ffffff;
+
+  --color-focus: #ffd166;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+
+  --color-success-bg: #0f2e1f;
+  --color-success: #86efac;
+  --color-success-text-accessible: #86efac;
+  --color-warning-bg: #332400;
+  --color-warning: #fde047;
+  --color-error-bg: #3b1214;
+  --color-error: #fca5a5;
+  --color-info-bg: #112a45;
+  --color-info: #93c5fd;
+
+  --color-disabled-bg: #262626;
+  --color-disabled-border: #666666;
+  --color-disabled-text: #a3a3a3;
+
+  --color-overlay: rgba(0, 0, 0, 0.78);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. PALETAS SEGURAS PARA QUEM CONFUNDE CORES (SEM CSS FILTER)
+   -------------------------------------------------------------------------- */
+
+/* Vermelho e verde (unifica protanopia e deuteranopia -> azul profundo + âmbar-laranja) */
+html[data-color-mode='vermelho-verde'] {
+  --color-primary: #00529b;
+  --color-primary-hover: #003b73;
+  --color-primary-active: #00284f;
+  --color-primary-text: #004a8f;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #a64b00;
+  --color-secondary-hover: #823900;
+  --color-secondary-active: #5e2900;
+  --color-on-secondary: #ffffff;
+
+  --color-accent: #e69f00;
+  --color-on-accent: #1f1b16;
+
+  --color-azul-50: #e0f0ff;
+  --color-azul-100: #c7e3ff;
+
+  --color-success-bg: #e0f0ff;
+  --color-success: #004a8f;
+  --color-success-text-accessible: #004a8f;
+
+  --color-warning-bg: #fff1db;
+  --color-warning: #8a3c00;
+
+  --color-error-bg: #ffe8d6;
+  --color-error: #993300;
+
+  --color-info-bg: #e0f0ff;
+  --color-info: #004a8f;
+  --color-focus: #00529b;
+}
+
+/* Azul e amarelo (tritanopia -> verde-petróleo teal + vinho-magenta) */
+html[data-color-mode='azul-amarelo'] {
+  --color-primary: #006666;
+  --color-primary-hover: #004d4d;
+  --color-primary-active: #003333;
+  --color-primary-text: #005757;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #9e1b52;
+  --color-secondary-hover: #7a123e;
+  --color-secondary-active: #590b2c;
+  --color-on-secondary: #ffffff;
+
+  --color-accent: #f7d6e4;
+  --color-on-accent: #4a0825;
+
+  --color-surface-brand-dark: #003838;
+  --color-on-brand-dark: #ffffff;
+  --color-on-brand-dark-muted: #dff4f4;
+
+  --color-azul-50: #e0f5f4;
+  --color-azul-100: #c2ebe8;
+  --color-azul-900: #003838;
+  --color-heading: #003838;
+
+  --color-success-bg: #e0f5f4;
+  --color-success: #005757;
+  --color-success-text-accessible: #005757;
+
+  --color-warning-bg: #fce7f0;
+  --color-warning: #8f1548;
+
+  --color-error-bg: #f9d8e6;
+  --color-error: #7a123e;
+
+  --color-info-bg: #e0f5f4;
+  --color-info: #005757;
+  --color-focus: #9e1b52;
+}
+
+/* Só em cinza e preto (escala de cinza calibrada de alto contraste, sem CSS filter) */
+html[data-color-mode='cinza'] {
+  --color-bg-canvas: #f5f5f5;
+  --color-bg-warm: #eaeaea;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #e5e5e5;
+  --color-surface-brand-dark: #141414;
+  --color-on-brand-dark: #ffffff;
+  --color-on-brand-dark-muted: #e5e5e5;
+  --color-divider: #b8b8b8;
+  --color-border-subtle: #9e9e9e;
+  --color-border-interactive: #404040;
+
+  --color-heading: #111111;
+  --color-text-primary: #111111;
+  --color-text-secondary: #404040;
+
+  --color-primary: #1f1f1f;
+  --color-primary-hover: #000000;
+  --color-primary-active: #000000;
+  --color-primary-text: #1f1f1f;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #4a4a4a;
+  --color-secondary-hover: #2e2e2e;
+  --color-secondary-active: #141414;
+  --color-on-secondary: #ffffff;
+
+  --color-accent: #d4d4d4;
+  --color-on-accent: #111111;
+
+  --color-azul-50: #e8e8e8;
+  --color-azul-100: #d6d6d6;
+  --color-azul-900: #111111;
+
+  --color-success-bg: #1f1f1f;
+  --color-success: #ffffff;
+  --color-success-text-accessible: #ffffff;
+
+  --color-warning-bg: #ffffff;
+  --color-warning: #1f1f1f;
+
+  --color-error-bg: #e5e5e5;
+  --color-error: #111111;
+
+  --color-info-bg: #e8e8e8;
+  --color-info: #1f1f1f;
+  --color-focus: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   4. COMPOSIÇÃO PREVISÍVEL: ALTO CONTRASTE + MODOS DE CORES
+   Preserva fundos/textos/bordas do alto contraste e adapta apenas os destaques.
+   -------------------------------------------------------------------------- */
+html[data-contrast='alto-claro'][data-color-mode='vermelho-verde'] {
+  --color-bg-canvas: #ffffff;
+  --color-bg-warm: #ffffff;
+  --color-surface: #ffffff;
+  --color-heading: #000000;
+  --color-text-primary: #000000;
+  --color-border-subtle: #000000;
+  --color-border-interactive: #000000;
+  --color-focus: #000000;
+  --color-primary: #003a8c;
+  --color-primary-text: #003a8c;
+  --color-secondary: #7a3200;
+  --color-success-bg: #e0f0ff;
+  --color-success-text-accessible: #003a8c;
+  --color-warning-bg: #fff1db;
+  --color-warning: #6b2b00;
+}
+
+html[data-contrast='alto-claro'][data-color-mode='azul-amarelo'] {
+  --color-bg-canvas: #ffffff;
+  --color-bg-warm: #ffffff;
+  --color-surface: #ffffff;
+  --color-heading: #000000;
+  --color-text-primary: #000000;
+  --color-border-subtle: #000000;
+  --color-border-interactive: #000000;
+  --color-focus: #000000;
+  --color-primary: #004d4d;
+  --color-primary-text: #004d4d;
+  --color-secondary: #7a123e;
+  --color-success-bg: #e0f5f4;
+  --color-success-text-accessible: #004d4d;
+  --color-warning-bg: #fce7f0;
+  --color-warning: #6e0f37;
+}
+
+html[data-contrast='alto-claro'][data-color-mode='cinza'] {
+  --color-bg-canvas: #ffffff;
+  --color-bg-warm: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f2f2f2;
+  --color-heading: #000000;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1a1a1a;
+  --color-border-subtle: #000000;
+  --color-border-interactive: #000000;
+  --color-primary: #000000;
+  --color-primary-text: #000000;
+  --color-secondary: #333333;
+  --color-focus: #000000;
+}
+
+html[data-contrast='alto-escuro'][data-color-mode='vermelho-verde'] {
+  --color-bg-canvas: #0d0d0d;
+  --color-bg-warm: #141414;
+  --color-surface: #171717;
+  --color-surface-subtle: #222222;
+  --color-heading: #ffffff;
+  --color-text-primary: #f5f7fa;
+  --color-text-secondary: #d6dbe2;
+  --color-border-subtle: #a3a3a3;
+  --color-border-interactive: #e5e5e5;
+  --color-azul-50: #152538;
+  --color-azul-100: #1e344d;
+  --color-azul-900: #ffffff;
+
+  --color-primary: #7cc4fa;
+  --color-primary-hover: #bae6fd;
+  --color-primary-active: #e0f2fe;
+  --color-primary-text: #7cc4fa;
+  --color-on-primary: #0d0d0d;
+
+  --color-secondary: #ffb347;
+  --color-secondary-hover: #ffcc80;
+  --color-secondary-active: #ffe0b2;
+  --color-on-secondary: #0d0d0d;
+
+  --color-accent: #ffb347;
+  --color-on-accent: #0d0d0d;
+
+  --color-success-bg: #112a45;
+  --color-success-text-accessible: #7cc4fa;
+  --color-warning-bg: #382100;
+  --color-warning: #ffb347;
+  --color-error-bg: #3b1d00;
+  --color-error: #ffb347;
+  --color-info-bg: #112a45;
+  --color-info: #7cc4fa;
+  --color-focus: #ffb347;
+}
+
+html[data-contrast='alto-escuro'][data-color-mode='azul-amarelo'] {
+  --color-bg-canvas: #0d0d0d;
+  --color-bg-warm: #141414;
+  --color-surface: #171717;
+  --color-surface-subtle: #222222;
+  --color-surface-brand-dark: #162b2b;
+  --color-heading: #ffffff;
+  --color-text-primary: #f5f7fa;
+  --color-text-secondary: #d6dbe2;
+  --color-border-subtle: #a3a3a3;
+  --color-border-interactive: #e5e5e5;
+  --color-azul-50: #132e2e;
+  --color-azul-100: #1c4242;
+  --color-azul-900: #ffffff;
+
+  --color-primary: #5eead4;
+  --color-primary-hover: #99f6e4;
+  --color-primary-active: #ccfbf1;
+  --color-primary-text: #5eead4;
+  --color-on-primary: #0d0d0d;
+
+  --color-secondary: #fda4af;
+  --color-secondary-hover: #fecdd3;
+  --color-secondary-active: #ffe4e6;
+  --color-on-secondary: #0d0d0d;
+
+  --color-accent: #fda4af;
+  --color-on-accent: #0d0d0d;
+
+  --color-success-bg: #0f2e2b;
+  --color-success-text-accessible: #5eead4;
+  --color-warning-bg: #3d1224;
+  --color-warning: #fda4af;
+  --color-error-bg: #3d1224;
+  --color-error: #fda4af;
+  --color-info-bg: #0f2e2b;
+  --color-info: #5eead4;
+  --color-focus: #fda4af;
+}
+
+html[data-contrast='alto-escuro'][data-color-mode='cinza'] {
+  --color-bg-canvas: #0d0d0d;
+  --color-bg-warm: #141414;
+  --color-surface: #171717;
+  --color-surface-subtle: #242424;
+  --color-surface-brand-dark: #1f1f1f;
+  --color-heading: #ffffff;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #d4d4d4;
+  --color-border-subtle: #a3a3a3;
+  --color-border-interactive: #f5f5f5;
+  --color-azul-50: #262626;
+  --color-azul-100: #333333;
+  --color-azul-900: #ffffff;
+
+  --color-primary: #f5f5f5;
+  --color-primary-hover: #ffffff;
+  --color-primary-active: #ffffff;
+  --color-primary-text: #f5f5f5;
+  --color-on-primary: #0d0d0d;
+
+  --color-secondary: #c7c7c7;
+  --color-secondary-hover: #e5e5e5;
+  --color-secondary-active: #ffffff;
+  --color-on-secondary: #0d0d0d;
+
+  --color-accent: #e5e5e5;
+  --color-on-accent: #0d0d0d;
+
+  --color-success-bg: #f5f5f5;
+  --color-success-text-accessible: #0d0d0d;
+  --color-warning-bg: #242424;
+  --color-warning: #f5f5f5;
+  --color-error-bg: #242424;
+  --color-error: #ffffff;
+  --color-info-bg: #262626;
+  --color-info: #f5f5f5;
+  --color-focus: #ffffff;
+}

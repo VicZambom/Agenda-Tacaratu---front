@@ -48,16 +48,25 @@ O terminal vai mostrar um link (normalmente `http://localhost:5173`). Abra esse 
 
 ```text
 src/
-├── assets/             # Imagens, logos e ícones do projeto
-├── components/         # Componentes reutilizáveis (ex.: Button/)
-│   └── Button/         # MODELO oficial de componente com CSS Modules
-├── pages/              # Telas da aplicação (ex.: Home/)
-├── services/           # Dados fictícios (mockData.ts) e futuras chamadas de API
-├── styles/             # Design System (tokens.css) e estilos globais (global.css)
-├── types/              # Interfaces e tipos TypeScript compartilhados (saude.ts, index.ts)
-├── App.tsx             # Componente raiz que conecta as telas
-├── main.tsx            # Ponto de entrada do React (carrega tokens.css e global.css)
-└── vite-env.d.ts       # Tipagem do Vite (reconhece imports de *.module.css)
+├── assets/                   # Arquivos da marca (brand/logo-clara.svg e logo-escura.svg)
+├── components/               # Componentes reutilizáveis e seções da landing page
+│   ├── AccessibilityMenu/    # Painel de fonte, alto contraste e daltonismo
+│   ├── AuthPromptModal/      # Modal acessível de acesso (e-mail / Gov.br)
+│   ├── BrandLogo/            # Logo oficial com troca automática entre fundo claro e escuro
+│   ├── Button/               # MODELO oficial de componente com CSS Modules
+│   ├── CampaignHero/         # Seção principal da campanha do mês
+│   ├── Footer/               # Rodapé institucional
+│   ├── Header/               # Cabeçalho responsivo com menu mobile e skip link
+│   ├── SchedulingSteps/      # Passo a passo e regra de agendamento
+│   └── UnitsSection/         # Busca, filtros e grade de UBS
+├── hooks/                    # Hooks reutilizáveis (useAccessibility.ts)
+├── pages/                    # Telas da aplicação (ex.: Home/)
+├── services/                 # Dados fictícios (mockData.ts) e futuras chamadas de API
+├── styles/                   # Design System (tokens.css), global.css e accessibility.css
+├── types/                    # Interfaces e tipos compartilhados (saude.ts, acessibilidade.ts)
+├── App.tsx                   # Componente raiz que conecta as telas
+├── main.tsx                  # Ponto de entrada do React (tokens -> global -> accessibility)
+└── vite-env.d.ts             # Tipagem do Vite (reconhece imports de *.module.css)
 ```
 
 > **Dica para novos componentes:** copie a estrutura de `src/components/Button/` (`Button.tsx` + `Button.module.css`) como modelo.
@@ -75,6 +84,15 @@ Ao trabalhar nas telas:
    - Use sempre texto grafite (`--color-on-accent`) sobre o amarelo Sol (`--color-accent`), nunca texto branco.
    - Para links pequenos sobre os fundos claros (`areia-50` / `areia-100`), use `--color-primary-text` (`#165FA8`) em vez de `--color-blue-500` (`#1D77D1`).
    - Em alertas/badges verdes sobre `--color-success-bg`, use `--color-success-text-accessible` para garantir contraste acima de `4,5:1`.
+
+### Controles reais de acessibilidade (`src/hooks/` e `src/styles/accessibility.css`)
+
+- `src/hooks/useAccessibility.ts` aplica os atributos `data-font-scale`, `data-contrast` e `data-color-mode` no `<html>` e salva as preferências no `localStorage`.
+- `src/styles/accessibility.css` sobrescreve apenas variáveis CSS semânticas (`--color-*`) e o `font-size` percentual no `<html>`.
+- **Regras importantes:**
+  - **Nunca use CSS `filter`** (`grayscale`, `hue-rotate`, `invert`) no `<html>` ou `<body>`, pois isso quebra elementos `position: fixed` como o botão do **VLibras** e modais.
+  - **Nunca dependa só da cor:** diferencie status, filtros ativos e alertas também por texto explícito, ícone e estilo de borda.
+  - **Como testar antes do PR:** abra o menu **Acessibilidade** no cabeçalho, teste a página em `125%` e `137,5%` (inclusive no celular `375px`) e alterne entre **Alto contraste claro**, **Alto contraste escuro** e os modos de **Daltonismo** (**Protanopia e deuteranopia**, **Tritanopia** e **Monocromático**) conferindo que nenhum texto corta e não surge rolagem horizontal.
 
 ---
 

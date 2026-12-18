@@ -1,8 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-// Ordem importante: primeiro carregamos os tokens do Design System e depois os estilos globais.
+// Ordem importante: tokens da marca -> estilos globais -> modos de acessibilidade.
 import './styles/tokens.css';
 import './styles/global.css';
+import './styles/accessibility.css';
 import App from './App.tsx';
 
 createRoot(document.getElementById('root')!).render(

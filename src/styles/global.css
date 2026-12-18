@@ -9,6 +9,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -60,6 +64,11 @@ a:hover {
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
+}
+
+/* Classe auxiliar para travar a rolagem do fundo quando um modal está aberto */
+body.modal-open {
+  overflow: hidden;
 }
 
 /* Classe utilitária para textos acessíveis apenas por leitores de tela */

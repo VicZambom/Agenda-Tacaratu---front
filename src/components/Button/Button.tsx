@@ -8,16 +8,17 @@ import styles from './Button.module.css';
  */
 export interface ButtonProps {
   children: ReactNode;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'outline';
   type?: 'button' | 'submit' | 'reset';
   onClick?: () => void;
   disabled?: boolean;
+  fullWidth?: boolean;
   ariaLabel?: string;
 }
 
 /**
  * Componente-exemplo de botão acessível reutilizável.
- * Valores padrão: variant = 'primary', type = 'button', disabled = false.
+ * Valores padrão: variant = 'primary', type = 'button', disabled = false, fullWidth = false.
  */
 export function Button({
   children,
@@ -25,15 +26,22 @@ export function Button({
   type = 'button',
   onClick,
   disabled = false,
+  fullWidth = false,
   ariaLabel,
 }: ButtonProps) {
   const variantClass =
-    variant === 'secondary' ? styles.secondary : styles.primary;
+    variant === 'secondary'
+      ? styles.secondary
+      : variant === 'outline'
+        ? styles.outline
+        : styles.primary;
+
+  const widthClass = fullWidth ? styles.fullWidth : '';
 
   return (
     <button
       type={type}
-      className={`${styles.button} ${variantClass}`}
+      className={`${styles.button} ${variantClass} ${widthClass}`.trim()}
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}

@@ -1,13 +1,22 @@
 /* ==========================================================================
    Design System — Agenda Saúde Digital Tacaratu
-   Origem: extraído de Tacaratu Arquivos/Design System.pdf
-   (Versão 1.0 • Referência Figma & Web).
+   Origem: extraído de Tacaratu Arquivos/Design System.pdf (Versão 1.0)
+   e cruzado com Tacaratu Arquivos/identidade de Marca.svg (Versão 1.0).
+
+   Diretrizes complementares da identidade de marca aplicadas:
+   - Personalidade humana, simples, responsável, territorial e otimista.
+   - Alternância suave entre Algodão Cru (#FBF7F4), Branco (#FFFFFF) e
+     Areia Quente (#F7EDE6), com bordas finas e sem sombras pesadas.
+   - Tipografia confirmada como Lato Regular (400), Bold (700) e Black (900).
+   - Cartão de destaque da campanha em Azul Escuro (#012243) com texto branco,
+     pílula Sol (#F6A333) + grafite e detalhe fino em Terracota (#A33D1C).
 
    Legenda de marcações neste arquivo:
-   - [REVISAR NO PDF]: o token existe no PDF, mas o valor numérico exato não
-     está impresso ou há divergência menor para confirmar no Figma.
-   - [PLACEHOLDER]: complemento acessível criado porque o PDF não definiu
-     esse valor (ou como alternativa segura para atingir WCAG 2.2 AA).
+   - [CONFLITO DE MARCA]: diferença entre Design System.pdf e identidade de Marca.svg;
+     o valor do Design System.pdf foi preservado para decisão final.
+   - [REVISAR NO PDF] / [REVISAR NA IDENTIDADE]: item sem valor numérico impresso
+     ou uso ambíguo a confirmar no Figma.
+   - [PLACEHOLDER]: complemento acessível/estrutural sem sobrescrever tokens oficiais.
    ========================================================================== */
 
 :root {
@@ -33,6 +42,7 @@
   --color-terracotta-100: #ffdbd1;
   --color-terracotta-300: #c96e4b;
   --color-terracotta-500: #a33d1c;
+  /* [CONFLITO DE MARCA]: identidade de Marca.svg usa #832E05 na borda do card principal; preservado #832605 do Design System.pdf */
   --color-terracotta-600: #832605;
   --color-terracotta-700: #5e1600;
   --color-terracotta-900: #3a0a00;
@@ -247,4 +257,36 @@
   --container-max-width: 80rem; /* 1280px — extraído do grid responsivo do PDF */
   --measure-text: 60ch; /* [PLACEHOLDER] largura confortável de linha */
   --content-safe-bottom: 5.5rem; /* [PLACEHOLDER] espaço seguro para o botão flutuante do VLibras */
+
+  /* ------------------------------------------------------------------------
+     5. COMPLEMENTOS DE MARCA E ESTRUTURA DA LANDING PAGE
+     Tokens adicionais criados para refletir identidade de Marca.svg e evitar
+     valores soltos nos .module.css sem alterar nenhuma variável do PDF.
+     ------------------------------------------------------------------------ */
+  /* [CONFLITO DE MARCA]: identidade de Marca.svg aplica azul-900 (#012243) nos títulos principais; texto de corpo segue neutro-900 (#1F1B16) */
+  --color-heading: var(--color-azul-900);
+  /* Bloco escuro de campanha (Seção 07 de identidade de Marca.svg) */
+  --color-surface-brand-dark: var(--color-azul-900);
+  --color-on-brand-dark: var(--color-branco);
+  --color-on-brand-dark-muted: var(--color-azul-50);
+  --color-overlay: rgba(
+    31,
+    27,
+    22,
+    0.56
+  ); /* [PLACEHOLDER] fundo escurecido do modal */
+  --grid-card-min: 18rem; /* [PLACEHOLDER] largura mínima dos cards na grade responsiva */
+  --modal-max-width: 34rem; /* [PLACEHOLDER] largura máxima do modal acessível */
+  --panel-max-width: 24rem; /* [PLACEHOLDER] largura máxima do painel de acessibilidade */
+  --measure-text-wide: 66ch; /* [PLACEHOLDER] largura confortável de parágrafos */
+  --header-scroll-offset: 5.5rem; /* [PLACEHOLDER] compensação de âncoras sob o cabeçalho fixo */
+  --icon-size-sm: 1rem; /* [PLACEHOLDER] 16px — alinhado à regra de ícones compactos do PDF */
+  --icon-size-md: 1.25rem; /* [PLACEHOLDER] 20px — alinhado à regra de ícones padrão do PDF */
+  --logo-height-compact: 2rem; /* [PLACEHOLDER] altura da logo em cards/blocos compactos */
+  --logo-height-header: 2.5rem; /* [PLACEHOLDER] altura da logo oficial no cabeçalho */
+  --logo-height-footer: 2.25rem; /* [PLACEHOLDER] altura da logo oficial no rodapé */
+  --z-header: 20; /* [PLACEHOLDER] camada do cabeçalho */
+  --z-popover: 40; /* [PLACEHOLDER] camada do painel de acessibilidade */
+  --z-modal: 50; /* [PLACEHOLDER] camada do modal */
+  --z-skip-link: 60; /* [PLACEHOLDER] camada do link "Pular para o conteúdo" */
 }

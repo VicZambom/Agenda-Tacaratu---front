@@ -1,0 +1,62 @@
+/* Estilos da logo oficial usando exclusivamente tokens de src/styles/tokens.css */
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.image {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.header .image {
+  height: var(--logo-height-header);
+}
+
+.footer .image {
+  height: var(--logo-height-footer);
+}
+
+.compact .image {
+  height: var(--logo-height-compact);
+}
+
+/* Fundo claro fixo: sempre exibe a logo escura */
+.surfaceLight .logoDark {
+  display: block;
+}
+
+.surfaceLight .logoLight {
+  display: none;
+}
+
+/* Fundo escuro fixo: sempre exibe a logo clara */
+.surfaceDark .logoDark {
+  display: none;
+}
+
+.surfaceDark .logoLight {
+  display: block;
+}
+
+/* Modo automático: logo escura nos fundos claros e logo clara no tema alto-escuro */
+.surfaceAuto .logoDark {
+  display: block;
+}
+
+.surfaceAuto .logoLight {
+  display: none;
+}
+
+:global(html[data-contrast='alto-escuro']) .surfaceAuto .logoDark {
+  display: none;
+}
+
+:global(html[data-contrast='alto-escuro']) .surfaceAuto .logoLight {
+  display: block;
+}
