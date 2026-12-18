@@ -1,0 +1,135 @@
+# Agenda Tacaratu — Front-end
+
+Interface web do sistema de agendamento de saúde pública de Tacaratu (PE), feita com **React**, **Vite**, **TypeScript** e **CSS Modules**.
+
+Este projeto foi organizado para ser simples de ler, fácil de manter e acessível (alinhado à WCAG 2.2 AA, com foco em leitura confortável para baixa visão e suporte ao VLibras).
+
+---
+
+## 1. Pré-requisitos
+
+Antes de começar, instale no seu computador:
+
+- **Node.js (versão LTS):** [nodejs.org](https://nodejs.org/)
+- **Git:** [git-scm.com](https://git-scm.com/)
+- **VS Code:** [code.visualstudio.com](https://code.visualstudio.com/)
+  - Extensões recomendadas no VS Code: **ESLint** e **Prettier - Code formatter**.
+
+---
+
+## 2. Como rodar o projeto localmente
+
+1. Clone o repositório e entre na pasta:
+
+```bash
+git clone https://github.com/VicZambom/Agenda-Tacaratu---front.git
+cd Agenda-Tacaratu---front
+```
+
+2. Instale as dependências e inicie o servidor de desenvolvimento:
+
+```bash
+npm install
+npm run dev
+```
+
+O terminal vai mostrar um link (normalmente `http://localhost:5173`). Abra esse endereço no navegador.
+
+### Outros comandos úteis
+
+- `npm run lint` — verifica erros de código com o ESLint.
+- `npm run format` — formata automaticamente os arquivos com o Prettier.
+- `npm run format:check` — confere se os arquivos já estão formatados.
+- `npm run build` — valida o TypeScript e gera a versão final para produção.
+
+---
+
+## 3. Mapa das pastas (`src/`)
+
+```text
+src/
+├── assets/             # Imagens, logos e ícones do projeto
+├── components/         # Componentes reutilizáveis (ex.: Button/)
+│   └── Button/         # MODELO oficial de componente com CSS Modules
+├── pages/              # Telas da aplicação (ex.: Home/)
+├── services/           # Dados fictícios (mockData.ts) e futuras chamadas de API
+├── styles/             # Design System (tokens.css) e estilos globais (global.css)
+├── types/              # Interfaces e tipos TypeScript compartilhados (saude.ts, index.ts)
+├── App.tsx             # Componente raiz que conecta as telas
+├── main.tsx            # Ponto de entrada do React (carrega tokens.css e global.css)
+└── vite-env.d.ts       # Tipagem do Vite (reconhece imports de *.module.css)
+```
+
+> **Dica para novos componentes:** copie a estrutura de `src/components/Button/` (`Button.tsx` + `Button.module.css`) como modelo.
+
+---
+
+## 4. Design System e acessibilidade
+
+Todas as cores, tipografia (`Lato`), espaçamentos, raios de borda, sombras e tokens de foco ficam centralizados em **`src/styles/tokens.css`** e foram extraídos do documento **`Design System.pdf`**.
+
+Ao trabalhar nas telas:
+
+1. **Nunca coloque cores hexadecimais ou tamanhos soltos** dentro de arquivos `.module.css` — use sempre `var(--...)` de `src/styles/tokens.css`.
+2. Se o Design System for atualizado no Figma/PDF, altere os valores apenas em `src/styles/tokens.css` e valide o contraste **WCAG 2.2 AA** (`4,5:1` para texto normal e `3:1` para texto grande e componentes):
+   - Use sempre texto grafite (`--color-on-accent`) sobre o amarelo Sol (`--color-accent`), nunca texto branco.
+   - Para links pequenos sobre os fundos claros (`areia-50` / `areia-100`), use `--color-primary-text` (`#165FA8`) em vez de `--color-blue-500` (`#1D77D1`).
+   - Em alertas/badges verdes sobre `--color-success-bg`, use `--color-success-text-accessible` para garantir contraste acima de `4,5:1`.
+
+---
+
+## 5. Passo a passo Git (sempre em branch separada)
+
+> **Regra de ouro:** nunca faça `git push` direto na branch `main`. Sempre crie uma branch para a sua tarefa e abra um Pull Request no GitHub.
+
+```bash
+# 1. Vá para a main e baixe as últimas atualizações
+git checkout main
+git pull origin main
+
+# 2. Crie uma branch nova com o nome da sua tarefa
+git checkout -b feat/nome-da-tarefa
+
+# 3. Depois de fazer e testar suas alterações, salve no Git
+git add .
+git commit -m "feat: descrição curta do que foi feito"
+
+# 4. Envie sua branch para o GitHub
+git push -u origin feat/nome-da-tarefa
+```
+
+Depois disso, abra o repositório no GitHub e clique em **Compare & pull request**. Preencha o template de Pull Request antes de pedir revisão.
+
+---
+
+## 6. Combinados rápidos do projeto
+
+### React
+
+- Um componente por arquivo, sempre começando com letra maiúscula (ex.: `Button.tsx`).
+- Use `className` no lugar de `class`.
+- Sempre passe uma `key` única ao renderizar listas com `.map()` (ex.: `key={unidade.id}`).
+- Use HTML semântico (`header`, `main`, `section`, `footer`, `button`, `a`, `label`) — evite `div` clicável.
+
+### TypeScript (3 regras)
+
+1. **Tipar `props` com `interface`** em todo componente (veja `ButtonProps` em `src/components/Button/Button.tsx`).
+2. **Evitar `any`** — se travar em algum tipo, peça ajuda no Pull Request em vez de usar `any`.
+3. **Deixar o TypeScript inferir tipos simples** em variáveis locais (ex.: `const total = 3;` não precisa de `: number`).
+
+### CSS Modules (3 regras)
+
+1. Criar `NomeDoComponente.module.css` ao lado do `.tsx` usando classes em `camelCase` (ex.: `.unitCard`).
+2. Usar apenas variáveis `var(--...)` definidas em `src/styles/tokens.css`.
+3. Evitar cores hexadecimais (como `#1D77D1`) e tamanhos soltos diretamente nos arquivos `.module.css`.
+
+---
+
+## 7. Erros comuns rápidos
+
+- **`npm` não reconhecido no terminal:** o Node.js não foi instalado ou o terminal precisa ser fechado e aberto de novo após a instalação.
+- **Porta `5173` ocupada:** feche outro terminal onde o `npm run dev` já esteja rodando, ou use a nova porta que o Vite mostrar (como `5174`).
+- **Erro vermelho ao importar `.module.css` no VS Code:** confira se `src/vite-env.d.ts` existe com `/// <reference types="vite/client" />` e reinicie o servidor TypeScript no VS Code (`Ctrl+Shift+P` → _TypeScript: Restart TS Server_).
+- **Alteração não aparece no navegador:** confira se você salvou o arquivo (`Ctrl+S`) e se o terminal do `npm run dev` não mostra nenhum erro.
+- **Erro de tipo no `npm run build`:** leia a linha e o arquivo indicados no erro; geralmente falta tipar uma prop, um nome foi digitado errado ou uma variável não está sendo usada.
+- **Conflito no Pull Request:** rode `git checkout main`, `git pull origin main`, volte para sua branch (`git checkout feat/sua-branch`) e rode `git merge main` para resolver os trechos marcados pelo Git antes de fazer novo commit e push.

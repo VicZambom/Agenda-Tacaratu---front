@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda Tacaratu — Agendamento de Saúde</title>
+
+    <!--
+      Família tipográfica definida em Design System.pdf: Lato.
+      Carregamos apenas os pesos usados na escala tipográfica (400, 700 e 900).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!--
+      Widget oficial do VLibras (acessibilidade em Língua Brasileira de Sinais).
+      Mantido fora do #root para evitar duplicação com o React StrictMode e
+      sem depender de pacotes externos sem tipagem.
+      Observação: o widget requer acesso à internet e pode não carregar offline.
+    -->
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      if (window.VLibras) {
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+      }
+    </script>
+  </body>
+</html>

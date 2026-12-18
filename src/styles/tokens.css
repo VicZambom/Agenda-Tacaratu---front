@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Design System — Agenda Saúde Digital Tacaratu
+   Origem: extraído de Tacaratu Arquivos/Design System.pdf
+   (Versão 1.0 • Referência Figma & Web).
+
+   Legenda de marcações neste arquivo:
+   - [REVISAR NO PDF]: o token existe no PDF, mas o valor numérico exato não
+     está impresso ou há divergência menor para confirmar no Figma.
+   - [PLACEHOLDER]: complemento acessível criado porque o PDF não definiu
+     esse valor (ou como alternativa segura para atingir WCAG 2.2 AA).
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. CORES — PALETA BASE (FIEL AO DESIGN SYSTEM.PDF) E TOKENS SEMÂNTICOS
+     ------------------------------------------------------------------------ */
+
+  /* Primária (Céu) — Botões primários, cabeçalhos, links e foco */
+  --color-azul-50: #e3f0fc;
+  --color-azul-100: #d4e3ff;
+  --color-blue-500: #1d77d1;
+  --color-azul-600: #165fa8;
+  --color-azul-700: #013463;
+  --color-azul-900: #012243;
+
+  /* Secundária (Sol) — Etiquetas, bordas de destaque e ícones culturais */
+  --color-amarelo-100: #fef3e2;
+  --color-amarelo-400: #f6a333;
+  --color-amber-500: #c88a16;
+  --color-amarelo-700: #b86e0b;
+
+  /* Secundária (Terracota) — Ações secundárias, overlines e destaques comunitários */
+  --color-terracotta-100: #ffdbd1;
+  --color-terracotta-300: #c96e4b;
+  --color-terracotta-500: #a33d1c;
+  --color-terracotta-600: #832605;
+  --color-terracotta-700: #5e1600;
+  --color-terracotta-900: #3a0a00;
+
+  /* Cores Neutras (Algodão Cru & Grafite) */
+  --color-areia-50: #fbf7f4; /* Background */
+  --color-areia-100: #f7ede6; /* Fundo quente */
+  --color-areia-200: #f4ede4; /* Superfície secundária */
+  --color-areia-300: #e8e2d9; /* Divisor */
+  --color-areia-400: #d5cec4; /* Borda */
+  --color-branco: #ffffff; /* Superfície */
+  --color-neutro-200: #d6cfc9; /* Neutro claro */
+  --color-neutro-300: #c2b9b2; /* Neutro médio */
+  --color-neutro-400: #8a847c; /* Texto desabilitado */
+  --color-neutro-600: #4a4640; /* Texto secundário */
+  --color-neutro-900: #1f1b16; /* Texto primário (grafite) */
+
+  /* Cores Semânticas (Status & Feedback — hex originais do PDF) */
+  --color-verde-100: #e6f5ec; /* Sucesso claro */
+  --color-verde-700: #1e824c; /* Sucesso texto */
+  --color-vermelho-100: #fdeceb; /* Erro claro */
+  --color-vermelho-700: #c9302c; /* Erro texto */
+  --color-aviso-100: #fef3e2; /* Aviso claro */
+  --color-aviso-800: #9a5b08; /* Aviso texto */
+  --color-info-100: #d4e3ff; /* Info claro */
+  --color-info-600: #165fa8; /* Info texto */
+
+  /* ------------------------------------------------------------------------
+     TOKENS SEMÂNTICOS DE APLICAÇÃO + AUDITORIA WCAG 2.2 AA
+     ------------------------------------------------------------------------ */
+
+  /* Fundos e superfícies */
+  --color-bg-canvas: var(--color-areia-50);
+  --color-bg-warm: var(--color-areia-100);
+  --color-surface: var(--color-branco);
+  --color-surface-subtle: var(--color-areia-200);
+  --color-divider: var(--color-areia-300);
+
+  /*
+   * ALERTA WCAG 2.2 AA (1.4.11 Contraste não textual):
+   * --color-areia-400 (#D5CEC4) tem contraste de 1,56:1 sobre #FFFFFF e 1,47:1
+   * sobre #FBF7F4. Preserve-o para divisórias sutis e use --color-border-interactive
+   * em bordas de inputs e botões que precisem de contraste >= 3:1.
+   */
+  --color-border-subtle: var(--color-areia-400);
+  --color-border-interactive: #767068; /* [PLACEHOLDER] 4,60:1 em areia-50 / 4,90:1 em branco */
+
+  /* Textos */
+  --color-text-primary: var(--color-neutro-900); /* 16,07:1 em areia-50 (AAA) */
+  --color-text-secondary: var(
+    --color-neutro-600
+  ); /* 8,80:1 em areia-50 (AAA) */
+
+  /*
+   * ALERTA WCAG 2.2 AA:
+   * --color-neutro-400 (#8A847C) tem 3,48:1 em areia-50 e 2,88:1 em areia-300.
+   * Use apenas em controles desabilitados (isentos na WCAG), nunca em texto ativo.
+   */
+  --color-disabled-text: var(--color-neutro-400);
+  --color-disabled-bg: var(
+    --color-areia-300
+  ); /* [PLACEHOLDER] alinhado à amostra visual do PDF */
+  --color-disabled-border: var(--color-neutro-200); /* [PLACEHOLDER] */
+
+  /* Ações primárias (Céu) */
+  --color-primary: var(--color-blue-500); /* 4,55:1 com texto branco (AA) */
+  --color-primary-hover: var(
+    --color-azul-600
+  ); /* 6,49:1 com texto branco (AA) */
+  --color-primary-active: var(
+    --color-azul-700
+  ); /* 12,55:1 com texto branco (AAA) */
+  --color-on-primary: var(--color-branco);
+
+  /*
+   * ALERTA WCAG 2.2 AA (confirmado pelo PDF):
+   * #1D77D1 (blue-500) como texto normal sobre #FBF7F4 (4,27:1) ou #F7EDE6 (3,95:1)
+   * fica abaixo de 4,5:1. Para links e textos de ação sobre fundos claros,
+   * use --color-primary-text (azul-600: 6,09:1 em areia-50 / 5,63:1 em areia-100).
+   */
+  --color-primary-text: var(--color-azul-600);
+
+  /* Ações secundárias e overlines (Terracota) */
+  --color-secondary: var(
+    --color-terracotta-500
+  ); /* 6,48:1 com branco / 6,08:1 em areia-50 */
+  --color-secondary-hover: var(
+    --color-terracotta-600
+  ); /* 9,36:1 com branco (AAA) */
+  --color-secondary-active: var(--color-terracotta-700);
+  --color-on-secondary: var(--color-branco);
+
+  /*
+   * ALERTA WCAG 2.2 AA (Sol):
+   * #F6A333 (amarelo-400) com texto branco dá apenas 2,06:1 (FALHA).
+   * #B86E0B (amarelo-700) com texto branco dá 3,98:1 e sobre areia-50 dá 3,74:1 (FALHA para texto normal).
+   * Use sempre --color-on-accent (grafite #1F1B16) sobre --color-accent (8,32:1 AAA).
+   */
+  --color-accent: var(--color-amarelo-400);
+  --color-on-accent: var(--color-neutro-900);
+
+  /* Foco visível (PDF: "O foco visível usa borda Céu com afastamento de 2px") */
+  --color-focus: var(--color-blue-500);
+
+  /* Feedback semântico */
+  --color-success-bg: var(--color-verde-100);
+  --color-success: var(--color-verde-700);
+  /*
+   * ALERTA WCAG 2.2 AA:
+   * #1E824C (verde-700) sobre #E6F5EC (verde-100) tem contraste de 4,28:1
+   * (abaixo de 4,5:1 para texto normal; sobre #FFFFFF atinge 4,82:1).
+   * Use --color-success-text-accessible para texto pequeno dentro de badges/alertas verdes.
+   */
+  --color-success-text-accessible: #17693d; /* [PLACEHOLDER] 5,96:1 sobre verde-100 (AA) */
+  --color-error-bg: var(--color-vermelho-100);
+  --color-error: var(--color-vermelho-700); /* 4,66:1 sobre vermelho-100 (AA) */
+  --color-warning-bg: var(--color-aviso-100);
+  --color-warning: var(--color-aviso-800); /* 4,94:1 sobre aviso-100 (AA) */
+  --color-info-bg: var(--color-info-100);
+  --color-info: var(--color-info-600); /* 5,02:1 sobre info-100 (AA) */
+
+  /* ------------------------------------------------------------------------
+     2. TIPOGRAFIA — FAMÍLIA LATO (EXTRAÍDA DO DESIGN SYSTEM.PDF)
+     Tamanhos convertidos para rem (base 16px) para respeitar zoom de 200%
+     e a preferência de tamanho de fonte do navegador.
+     Nota [REVISAR NO PDF]: o título da seção cita "Lato (400, 700, 800)",
+     mas a tabela usa 400 Regular, 700 Bold e 900 Black (pesos oficiais da Lato).
+     ------------------------------------------------------------------------ */
+  --font-family-base:
+    'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Escala tipográfica (rem) */
+  --font-size-display: 2.75rem; /* 44px — Display, G · 900 */
+  --font-size-h1: 2.25rem; /* 36px — Destaques, G · 700 */
+  --font-size-h2: 1.75rem; /* 28px — Destaques, M · 700 */
+  --font-size-h3: 1.375rem; /* 22px — Destaques, PP · 700 */
+  --font-size-h4: 1.125rem; /* 18px — Título, G · 700 */
+  --font-size-body-lg: 1.125rem; /* 18px — Corpo, G · 400 */
+  --font-size-body: 1rem; /* 16px — Corpo, M · 400 */
+  --font-size-body-sm: 0.875rem; /* 14px — Corpo, P · 400 */
+  --font-size-label-md: 0.875rem; /* 14px — Label, M · 700 (botões e inputs) */
+  --font-size-label-sm: 0.75rem; /* 12px — Label, P · 400 (legendas) */
+  --font-size-overline: 0.75rem; /* 12px — overline · 700 */
+
+  /* Pesos */
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* Alturas de linha (exatas da tabela do PDF) */
+  --line-height-display: 1.18;
+  --line-height-h1: 1.22;
+  --line-height-h2: 1.28;
+  --line-height-h3: 1.36;
+  --line-height-h4: 1.44;
+  --line-height-body-lg: 1.55;
+  --line-height-body: 1.5;
+  --line-height-body-sm: 1.42;
+  --line-height-label-md: 1.42;
+  --line-height-label-sm: 1.33;
+  --line-height-overline: 1.33;
+
+  /* Espaçamento entre letras para overline */
+  --tracking-overline: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     3. ESPAÇAMENTO, BORDAS, ELEVAÇÃO E ALVOS DE TOQUE
+     ------------------------------------------------------------------------ */
+
+  /* Escala de espaçamento em rem (exata do PDF) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+
+  /* Raios de borda (exatos do PDF) */
+  --radius-sm: 0.25rem; /* 4px — Checkboxes */
+  --radius-md: 0.5rem; /* 8px — Campos e botões */
+  --radius-lg: 1rem; /* 16px — Cards */
+  --radius-xl: 1.5rem; /* 24px — Modais e containers */
+  --radius-full: 9999px; /* Pílulas e badges */
+
+  /* Espessuras de borda ([PLACEHOLDER] — PDF define apenas traço de ícone 1,8px) */
+  --border-width-thin: 1px; /* [PLACEHOLDER] */
+  --border-width-medium: 2px; /* [PLACEHOLDER] */
+  --border-width-accent: 4px; /* [PLACEHOLDER] */
+
+  /* Sombras discretas ([REVISAR NO PDF] — nomes e níveis vêm do PDF, valores rgba/blur não impressos) */
+  --shadow-sm: 0 1px 3px rgba(31, 27, 22, 0.08); /* [REVISAR NO PDF] Nível 1 */
+  --shadow-md: 0 4px 12px rgba(31, 27, 22, 0.12); /* [REVISAR NO PDF] Nível 2 */
+  --shadow-lg: 0 10px 24px rgba(31, 27, 22, 0.16); /* [REVISAR NO PDF] Nível 3 */
+
+  /* Foco visível por teclado */
+  --focus-ring-color: var(--color-focus); /* Céu #1D77D1 (PDF) */
+  --focus-ring-width: 2px; /* [REVISAR NO PDF] espessura inferida da amostra visual */
+  --focus-ring-offset: 2px; /* PDF: afastamento de 2px */
+
+  /* Alvo mínimo de toque (PDF: 44×44px) */
+  --size-touch-min: 2.75rem;
+
+  /* Transição suave (desativada em prefers-reduced-motion) */
+  --transition-fast: 150ms ease; /* [PLACEHOLDER] */
+
+  /* ------------------------------------------------------------------------
+     4. LAYOUT BASE
+     ------------------------------------------------------------------------ */
+  --container-max-width: 80rem; /* 1280px — extraído do grid responsivo do PDF */
+  --measure-text: 60ch; /* [PLACEHOLDER] largura confortável de linha */
+  --content-safe-bottom: 5.5rem; /* [PLACEHOLDER] espaço seguro para o botão flutuante do VLibras */
+}
