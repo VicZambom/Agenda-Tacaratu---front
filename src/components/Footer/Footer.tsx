@@ -36,6 +36,17 @@ export function Footer() {
                   Como marcar
                 </a>
               </li>
+              <li>
+                <span className={styles.link}>
+                  Serviços mais procurados
+                </span>
+              </li>
+
+              <li>
+                <span className={styles.link}>
+                  Canais de atendimento
+                </span>
+              </li>
             </ul>
           </nav>
         </div>
