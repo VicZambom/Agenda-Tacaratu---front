@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import type {
   ConfiguracaoAcessibilidade,
   ControlesAcessibilidade,
@@ -15,6 +15,9 @@ const ESCALAS_ORDENADAS: readonly EscalaFonte[] = [
   '112.5',
   '125',
   '137.5',
+  '150',
+  '175',
+  '200',
 ];
 
 const MODOS_CONTRASTE_VALIDOS: readonly ModoContraste[] = [
@@ -114,7 +117,7 @@ export function useAccessibility(): ControlesAcessibilidade {
   );
   const [mensagemStatus, setMensagemStatus] = useState('');
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const html = document.documentElement;
     html.setAttribute('data-font-scale', configuracao.escalaFonte);
     html.setAttribute('data-contrast', configuracao.contraste);
@@ -138,7 +141,7 @@ export function useAccessibility(): ControlesAcessibilidade {
       if (indice <= 0) {
         return anterior;
       }
-      const novaEscala = ESCALAS_ORDENADAS[indice - 1];
+      const novaEscala = ESCALAS_ORDENADAS[indice - 1] ?? anterior.escalaFonte;
       setMensagemStatus(
         `Tamanho do texto ajustado para ${formatarEscalaPercentual(novaEscala)}`,
       );
@@ -152,7 +155,7 @@ export function useAccessibility(): ControlesAcessibilidade {
       if (indice >= ESCALAS_ORDENADAS.length - 1) {
         return anterior;
       }
-      const novaEscala = ESCALAS_ORDENADAS[indice + 1];
+      const novaEscala = ESCALAS_ORDENADAS[indice + 1] ?? anterior.escalaFonte;
       setMensagemStatus(
         `Tamanho do texto ajustado para ${formatarEscalaPercentual(novaEscala)}`,
       );

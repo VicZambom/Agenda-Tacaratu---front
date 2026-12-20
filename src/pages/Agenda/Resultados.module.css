@@ -1,0 +1,205 @@
+.aviso {
+  composes: aviso from './Agenda.module.css';
+}
+.grupo {
+  composes: grupo from './Agenda.module.css';
+}
+.linha {
+  composes: linha from './Agenda.module.css';
+}
+.endereco {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+.lista article,
+.dia article {
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--agenda-gutter);
+  box-shadow: var(--shadow-sm);
+}
+.endereco svg {
+  color: var(--color-secondary);
+}
+.resultados {
+  margin-top: var(--space-6);
+}
+.semana {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+.semana button {
+  flex: 1 1 var(--agenda-day-min);
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-2);
+  font-size: var(--font-size-body-sm);
+}
+.semana strong {
+  font-size: var(--font-size-h2);
+}
+.semana span:first-child,
+.lista h3::first-letter,
+.dia h3::first-letter {
+  text-transform: capitalize;
+}
+.resultados :is(.lista, .dia) {
+  margin: var(--space-4) 0 var(--space-6);
+}
+.lista ul,
+.dia ul {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+}
+.lista h3,
+.dia h3 {
+  margin-bottom: var(--space-3);
+}
+.dia h3 {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-on-brand-dark);
+  background: var(--color-surface-brand-dark);
+}
+.resultados :is(.lista, .dia) article {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lista ul {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--modal-max-width)), 1fr)
+  );
+}
+.lista li,
+.dia li {
+  min-width: 0;
+  display: grid;
+}
+.cabecalhoItem {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-azul-50);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.cabecalhoItem time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-bold);
+}
+.cabecalhoItem h4,
+.cabecalhoItem h2 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+.corpoItem {
+  display: flex;
+  gap: var(--space-4);
+  flex-direction: column;
+  padding: var(--space-4);
+  flex: 1;
+}
+.dia .corpoItem {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.dia .servico {
+  flex: 1 1 var(--grid-card-min);
+}
+.servico {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  align-content: start;
+  color: var(--color-text-secondary);
+}
+.servico strong {
+  color: var(--color-heading);
+  font-size: var(--font-size-h4);
+}
+.estadoItem {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: var(--font-size-body);
+}
+.endereco {
+  align-items: flex-start;
+  color: var(--color-text-secondary);
+}
+.acoes {
+  margin-top: auto;
+}
+.acoes a {
+  width: 100%;
+}
+.dia .acoes {
+  margin: auto 0;
+}
+.impressao {
+  display: none;
+}
+@media (max-width: 48rem) {
+  .dia .acoes {
+    width: 100%;
+  }
+}
+@media print {
+  .impressao,
+  .impressao h1,
+  .impressao h2 {
+    color: var(--color-neutro-900);
+    background: var(--color-branco);
+  }
+  .resultados {
+    display: none;
+  }
+  .impressao {
+    display: block;
+  }
+  .impressao article {
+    break-inside: avoid;
+    margin-top: var(--space-4);
+    border-top: var(--border-width-thin) solid var(--color-divider);
+    padding: var(--space-2) 0;
+  }
+  .impressao h1 {
+    font-size: var(--font-size-h2);
+  }
+  .impressao h2 {
+    display: block;
+    font-size: var(--font-size-h4);
+  }
+}
+.corpoItem:has(> .servico + .servico) {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--grid-card-min)), 1fr)
+  );
+}
+@supports (grid-template-rows: subgrid) {
+  .lista li,
+  .lista li article {
+    grid-row: span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}

@@ -1,22 +1,31 @@
-import type { CampanhaMensal } from '../../types';
+import { ButtonLink } from '../Button/ButtonLink';
 import { BrandLogo } from '../BrandLogo/BrandLogo';
-import { Button } from '../Button/Button';
+
 import styles from './CampaignHero.module.css';
 
-export interface CampaignHeroProps {
-  campanha: CampanhaMensal;
-  onAgendar: () => void;
+import type { Destaque, CampanhaPublicada } from './campanha';
+const guia: Destaque = {
+  etiqueta: 'Guia de atendimento',
+  overline: 'Saúde pública • Tacaratu – PE',
+  titulo: 'Encontre atendimento de saúde em Tacaratu',
+  subtitulo:
+    'Escolha uma data ou uma unidade e veja os serviços disponíveis. Você pode consultar a agenda sem criar conta.',
+  tituloServicos: 'Antes de sair de casa',
+  servicos: [
+    'Confira o dia e o horário do atendimento',
+    'Veja onde a equipe vai atender',
+    'Saiba o que levar',
+    'Confira se ainda há vagas',
+  ],
+  observacaoCuidado:
+    'O portal orienta a solicitação. A confirmação da vaga depende do canal oficial do serviço.',
+};
+interface CampaignHeroProps {
+  destaque?: Destaque | CampanhaPublicada | undefined;
 }
 
-/**
- * Seção principal da landing page dedicada à Campanha do Mês
- * (Hipertensão e Diabetes), sem imagens e orientada pela identidade visual
- * de Tacaratu (tipografia limpa, respiro amplo e bloco escuro de campanha).
- *
- * Observação editorial: os textos dos atendimentos vêm de src/services/mockData.ts
- * e devem ser revisados pela equipe de saúde antes da publicação oficial.
- */
-export function CampaignHero({ campanha, onAgendar }: CampaignHeroProps) {
+export function CampaignHero({ destaque }: CampaignHeroProps) {
+  const campanha = destaque ?? guia;
   return (
     <section
       id="campanha"
@@ -33,12 +42,10 @@ export function CampaignHero({ campanha, onAgendar }: CampaignHeroProps) {
             <p className={styles.subtitle}>{campanha.subtitulo}</p>
 
             <div className={styles.actions}>
-              <Button variant="primary" onClick={onAgendar}>
-                Marcar consulta
-              </Button>
+              <ButtonLink href="/agenda">Consultar agenda</ButtonLink>
 
               <a href="#unidades" className={styles.secondaryCta}>
-                Ver posto mais perto
+                Ver unidades
               </a>
             </div>
           </div>
@@ -50,14 +57,14 @@ export function CampaignHero({ campanha, onAgendar }: CampaignHeroProps) {
             <div className={styles.panelBody}>
               <div className={styles.panelTop}>
                 <BrandLogo variant="compact" surface="dark" alt="" />
-                <span className={styles.panelTag}>Pressão alta e diabetes</span>
+                <span className={styles.panelTag}>{campanha.etiqueta}</span>
               </div>
               <h2 id="titulo-servicos-campanha" className={styles.panelTitle}>
                 {campanha.tituloServicos}
               </h2>
 
               <ul className={styles.serviceList}>
-                {campanha.servicos.map((servico) => (
+                {Array.from(new Set(campanha.servicos)).map((servico) => (
                   <li key={servico} className={styles.serviceItem}>
                     <svg
                       className={styles.checkIcon}
@@ -83,6 +90,13 @@ export function CampaignHero({ campanha, onAgendar }: CampaignHeroProps) {
             <div className={styles.panelBottomBar} aria-hidden="true" />
           </aside>
         </div>
+        {destaque && 'revisao' in destaque && (
+          <p className={styles.revisao}>
+            {destaque.responsavel} • Revisão técnica em{' '}
+            {destaque.revisao.split('-').reverse().join('/')} • Válida até{' '}
+            {destaque.validade.split('-').reverse().join('/')}
+          </p>
+        )}
       </div>
     </section>
   );

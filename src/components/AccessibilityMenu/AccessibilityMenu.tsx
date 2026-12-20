@@ -119,13 +119,23 @@ export function AccessibilityMenu({ controles }: AccessibilityMenuProps) {
   }, [aberto]);
 
   return (
-    <div ref={containerRef} className={styles.wrapper}>
+    <div
+      ref={containerRef}
+      className={styles.wrapper}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setAberto(false);
+      }}
+    >
       <button
         ref={botaoToggleRef}
         type="button"
         className={`${styles.trigger} ${temAjusteAtivo ? styles.triggerActive : ''}`.trim()}
         aria-expanded={aberto}
-        aria-controls="painel-acessibilidade"
+        aria-controls={aberto ? 'painel-acessibilidade' : undefined}
         onClick={() => setAberto((anterior) => !anterior)}
       >
         <svg
@@ -215,7 +225,7 @@ export function AccessibilityMenu({ controles }: AccessibilityMenuProps) {
                 className={`${styles.fontButton} ${configuracao.escalaFonte === '100' ? styles.optionButtonActive : ''}`.trim()}
                 onClick={resetarFonte}
                 aria-pressed={configuracao.escalaFonte === '100'}
-                aria-label="Restaurar tamanho padrão do texto (100%)"
+                aria-label="Padrão, restaurar tamanho do texto (100%)"
               >
                 Padrão
               </button>
