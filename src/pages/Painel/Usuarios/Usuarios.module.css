@@ -38,8 +38,8 @@
 
 .table thead {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--border-width-thin);
+  height: var(--border-width-thin);
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
 }
