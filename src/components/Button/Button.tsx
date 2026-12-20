@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-// O CSS Module isola as classes deste componente, evitando conflito de nomes entre telas.
+// As classes (CSS Module) ficam em classesBotao.ts para serem reaproveitadas pelo ButtonLink.
+import { classesBotao, type VarianteBotao } from './classesBotao';
 import styles from './Button.module.css';
 
 /**
@@ -8,16 +9,29 @@ import styles from './Button.module.css';
  */
 export interface ButtonProps {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline';
+  variant?: VarianteBotao;
   type?: 'button' | 'submit' | 'reset';
   onClick?: () => void;
   disabled?: boolean;
   fullWidth?: boolean;
   ariaLabel?: string;
+  /** Ícone exibido antes do texto (use o componente <Icon />). */
+  icone?: ReactNode;
+  /** Ícone exibido depois do texto (ex.: seta "Próximo"). */
+  iconeFinal?: ReactNode;
+  /** Mostra o indicador de carregamento e impede cliques repetidos. */
+  carregando?: boolean;
+  /** Texto lido pelo leitor de tela enquanto carrega. */
+  textoCarregando?: string;
+  ariaDescribedBy?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
+  ariaPressed?: boolean;
+  tamanho?: 'md' | 'sm';
 }
 
 /**
- * Componente-exemplo de botão acessível reutilizável.
+ * Componente de botão acessível reutilizável.
  * Valores padrão: variant = 'primary', type = 'button', disabled = false, fullWidth = false.
  */
 export function Button({
@@ -28,25 +42,37 @@ export function Button({
   disabled = false,
   fullWidth = false,
   ariaLabel,
+  icone,
+  iconeFinal,
+  carregando = false,
+  textoCarregando = 'Carregando',
+  ariaDescribedBy,
+  ariaExpanded,
+  ariaControls,
+  ariaPressed,
+  tamanho = 'md',
 }: ButtonProps) {
-  const variantClass =
-    variant === 'secondary'
-      ? styles.secondary
-      : variant === 'outline'
-        ? styles.outline
-        : styles.primary;
-
-  const widthClass = fullWidth ? styles.fullWidth : '';
-
   return (
     <button
       type={type}
-      className={`${styles.button} ${variantClass} ${widthClass}`.trim()}
-      onClick={onClick}
+      className={classesBotao(variant, fullWidth, tamanho)}
+      onClick={carregando ? undefined : onClick}
       disabled={disabled}
       aria-label={ariaLabel}
+      aria-busy={carregando || undefined}
+      aria-describedby={ariaDescribedBy}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
+      aria-pressed={ariaPressed}
     >
-      {children}
+      {carregando ? (
+        <span className={styles.spinner} aria-hidden="true" />
+      ) : (
+        icone
+      )}
+      <span>{children}</span>
+      {!carregando && iconeFinal}
+      {carregando && <span className="sr-only">{textoCarregando}</span>}
     </button>
   );
 }

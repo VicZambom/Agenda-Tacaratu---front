@@ -92,3 +92,60 @@
   border-color: var(--color-primary-active);
   color: var(--color-primary-active);
 }
+
+/* Fantasma — ação terciária discreta, sem borda (ex.: "Cancelar", "Limpar") */
+.ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-primary-text);
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--color-azul-50);
+}
+
+/* Perigo — ações destrutivas (desativar acesso, encerrar sessões) */
+.danger {
+  background-color: var(--color-surface);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--color-error-bg);
+}
+
+/* Tamanho compacto para tabelas; mantém a área de toque mínima de 44px */
+.small {
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Botão usado como link (<a>) */
+a.button {
+  text-decoration: none;
+}
+
+a.primary:hover,
+a.secondary:hover {
+  color: var(--color-on-primary);
+}
+
+/* Indicador de carregamento */
+.spinner {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  border-radius: var(--radius-full);
+  border: var(--border-width-medium) solid currentColor;
+  border-right-color: transparent;
+  animation: girar 0.8s linear infinite;
+}
+
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

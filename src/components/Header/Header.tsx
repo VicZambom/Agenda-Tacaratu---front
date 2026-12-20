@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { ControlesAcessibilidade } from '../../types';
 import { AccessibilityMenu } from '../AccessibilityMenu/AccessibilityMenu';
 import { BrandLogo } from '../BrandLogo/BrandLogo';
@@ -11,9 +12,9 @@ export interface HeaderProps {
 }
 
 /**
- * Cabeçalho institucional da landing page.
+ * Cabeçalho institucional da área pública (landing page e agenda).
  * Inclui o link "Pular para o conteúdo principal", a logo oficial com troca
- * automática para o tema escuro, links âncora, painel de acessibilidade e acesso.
+ * automática para o tema escuro, links âncora (prefixados com "/" para funcionar fora da Home), link da agenda, painel de acessibilidade e acesso.
  */
 export function Header({
   controlesAcessibilidade,
@@ -37,7 +38,7 @@ export function Header({
       <div className={styles.container}>
         <div className={styles.topRow}>
           <a
-            href="#campanha"
+            href="/#campanha"
             className={styles.brand}
             aria-label="Agenda Tacaratu — início"
             onClick={fecharMenu}
@@ -91,7 +92,7 @@ export function Header({
           <ul className={styles.navList}>
             <li>
               <a
-                href="#campanha"
+                href="/#campanha"
                 className={styles.navLink}
                 onClick={fecharMenu}
               >
@@ -100,7 +101,7 @@ export function Header({
             </li>
             <li>
               <a
-                href="#unidades"
+                href="/#unidades"
                 className={styles.navLink}
                 onClick={fecharMenu}
               >
@@ -108,8 +109,17 @@ export function Header({
               </a>
             </li>
             <li>
+              <Link
+                to="/agenda"
+                className={styles.navLink}
+                onClick={fecharMenu}
+              >
+                Agenda de serviços
+              </Link>
+            </li>
+            <li>
               <a
-                href="#agendamento"
+                href="/#agendamento"
                 className={styles.navLink}
                 onClick={fecharMenu}
               >

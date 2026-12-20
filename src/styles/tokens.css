@@ -289,4 +289,24 @@
   --z-popover: 40; /* [PLACEHOLDER] camada do painel de acessibilidade */
   --z-modal: 50; /* [PLACEHOLDER] camada do modal */
   --z-skip-link: 60; /* [PLACEHOLDER] camada do link "Pular para o conteúdo" */
+
+  /* ------------------------------------------------------------------------
+     6. COMPLEMENTOS DA AGENDA, AUTENTICAÇÃO E PAINEL ADMINISTRATIVO
+     Tokens criados para as telas T-04/T-05 (agenda), T-13 (autenticação) e
+     T-21 (usuários e perfis). Reaproveitam a paleta oficial acima.
+     ------------------------------------------------------------------------ */
+  --color-neutral-bg: var(
+    --color-surface-subtle
+  ); /* fundo de status neutro (encerrado); acompanha os modos de contraste */
+  --color-neutral-text: var(
+    --color-text-secondary
+  ); /* texto de status neutro */
+  --sidebar-width: 16rem; /* [PLACEHOLDER] largura do menu lateral do painel */
+  --auth-card-max-width: 28rem; /* [PLACEHOLDER] largura do cartão de login */
+  --form-max-width: 48rem; /* [PLACEHOLDER] largura máxima de formulários do painel */
+  --calendar-day-min-height: 8rem; /* [PLACEHOLDER] altura mínima das colunas da semana */
+  --skeleton-height: 0.75rem; /* [PLACEHOLDER] altura das linhas do carregamento */
+  --code-input-max-width: 12rem; /* [PLACEHOLDER] campo do código de 6 dígitos */
+  --table-min-width: 44rem; /* [PLACEHOLDER] largura mínima da matriz de permissões antes de rolar */
+  --z-toast: 55; /* [PLACEHOLDER] camada dos avisos flutuantes */
 }

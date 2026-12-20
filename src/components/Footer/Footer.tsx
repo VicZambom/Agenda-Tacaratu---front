@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { BrandLogo } from '../BrandLogo/BrandLogo';
 import styles from './Footer.module.css';
 
@@ -22,19 +23,29 @@ export function Footer() {
           <nav aria-label="Links do rodapé">
             <ul className={styles.linkList}>
               <li>
-                <a href="#campanha" className={styles.link}>
+                <a href="/#campanha" className={styles.link}>
                   Campanha do mês
                 </a>
               </li>
               <li>
-                <a href="#unidades" className={styles.link}>
+                <a href="/#unidades" className={styles.link}>
                   Postos de saúde
                 </a>
               </li>
               <li>
-                <a href="#agendamento" className={styles.link}>
+                <Link to="/agenda" className={styles.link}>
+                  Agenda de serviços
+                </Link>
+              </li>
+              <li>
+                <a href="/#agendamento" className={styles.link}>
                   Como marcar
                 </a>
+              </li>
+              <li>
+                <Link to="/painel/entrar" className={styles.link}>
+                  Acesso da equipe
+                </Link>
               </li>
             </ul>
           </nav>
