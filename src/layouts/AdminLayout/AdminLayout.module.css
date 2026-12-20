@@ -31,7 +31,6 @@
   top: 0;
   z-index: var(--z-header);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -40,7 +39,6 @@
   background-color: var(--color-surface);
 }
 
-.topLeft,
 .topRight {
   display: flex;
   flex-wrap: wrap;
@@ -148,13 +146,32 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  width: 100%;
   min-height: var(--size-touch-min);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
+  border: 0;
   border-left: var(--border-width-accent) solid transparent;
+  background: transparent;
   color: var(--color-text-primary);
+  font-family: inherit;
   font-size: var(--font-size-body);
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
+}
+
+/* Conta e acessibilidade no topo do menu (só no celular e tablet) */
+.mobileAccount {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-4);
+  border-bottom: var(--border-width-thin) solid var(--color-divider);
+}
+
+.mobileAccount .userText {
+  display: inline-flex;
 }
 
 .navLink:hover {
@@ -199,8 +216,7 @@
 }
 
 @media (min-width: 48rem) {
-  .brandLabel,
-  .userText {
+  .brandLabel {
     display: inline-flex;
   }
 }
@@ -210,8 +226,8 @@
     padding: var(--space-2) var(--space-6);
   }
 
-  .menuToggle {
-    display: none;
+  .userText {
+    display: inline-flex;
   }
 
   .body {
