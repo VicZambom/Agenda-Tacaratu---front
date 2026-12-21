@@ -4,7 +4,8 @@
  */
 
 /** Percentuais aplicados ao <html> para escalar tudo que usa unidades relativas (rem). */
-export type EscalaFonte = '90' | '100' | '112.5' | '125' | '137.5';
+export type EscalaFonte =
+  '90' | '100' | '112.5' | '125' | '137.5' | '150' | '175' | '200';
 
 /** Modos de contraste disponíveis na interface. */
 export type ModoContraste = 'padrao' | 'alto-claro' | 'alto-escuro';

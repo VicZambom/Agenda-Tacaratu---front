@@ -111,7 +111,7 @@
   min-height: var(--size-touch-min);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-full);
-  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border: var(--border-width-thin) solid var(--color-border-interactive);
   background-color: var(--color-surface);
   color: var(--color-text-secondary);
   font-size: var(--font-size-label-md);
@@ -205,6 +205,22 @@
   line-height: var(--line-height-body-sm);
 }
 
+.unitLocation span {
+  flex: 1;
+  min-width: 0;
+}
+.unitLocation:has(a) {
+  flex-direction: column;
+  gap: 0;
+}
+.unitCard > a {
+  margin-top: auto;
+}
+.unitLocation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-min);
+}
 .locationIcon {
   width: var(--icon-size-sm);
   height: var(--icon-size-sm);
@@ -240,137 +256,15 @@
   font-weight: var(--font-weight-regular);
 }
 
-.summaryIcon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  flex-shrink: 0;
-}
+@media (min-width: 48rem) {
+  .container {
+    padding: 0 var(--space-6);
+  }
 
-.availabilityAvailable .summaryIcon {
-  color: var(--color-primary-text);
+  .unitCard {
+    padding: var(--space-8);
+  }
 }
-
-.availabilityUnavailable .summaryIcon {
-  color: var(--color-text-secondary);
-}
-
-.campaignNote {
-  margin-bottom: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-body-sm);
-  line-height: var(--line-height-body-sm);
-}
-
-/* Lista recolhida por padrão: apenas linhas horizontais finas, sem caixas internas */
-.scheduleList {
-  display: flex;
-  flex-direction: column;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--space-6);
-}
-
-.scheduleItem {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) 0;
-  border-top: var(--border-width-thin) solid var(--color-divider);
-}
-
-.scheduleSpecialty {
-  margin-bottom: 0;
-  color: var(--color-text-primary);
-  font-size: var(--font-size-body-sm);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-body-sm);
-  overflow-wrap: break-word;
-}
-
-.scheduleMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.scheduleTime {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-body-sm);
-  line-height: var(--line-height-body-sm);
-}
-
-.statusAvailable,
-.statusUnavailable {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--font-size-body-sm);
-  line-height: var(--line-height-body-sm);
-  white-space: nowrap;
-}
-
-.statusAvailable {
-  color: var(--color-primary-text);
-  font-weight: var(--font-weight-bold);
-}
-
-.statusUnavailable {
-  color: var(--color-text-secondary);
-  font-weight: var(--font-weight-regular);
-}
-
-.statusIcon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  flex-shrink: 0;
-}
-
-.cardFooter {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.toggleSchedules {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  width: 100%;
-  min-height: var(--size-touch-min);
-  padding: var(--space-2) var(--space-3);
-  border: 0;
-  border-radius: var(--radius-md);
-  background-color: transparent;
-  color: var(--color-primary-text);
-  font-size: var(--font-size-label-md);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-label-md);
-  cursor: pointer;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast);
-}
-
-.toggleSchedules:hover {
-  background-color: var(--color-azul-50);
-  color: var(--color-primary-active);
-}
-
-.chevronIcon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  flex-shrink: 0;
-  transition: transform var(--transition-fast);
-}
-
-.chevronOpen {
-  transform: rotate(180deg);
-}
-
 .emptyState {
   padding: var(--space-8) var(--space-6);
   border-radius: var(--radius-lg);
@@ -395,27 +289,7 @@
   line-height: var(--line-height-body);
 }
 
-/* Rodapé discreto e sem borda para aviso do mapa e nota de dados de exemplo */
-.footnote {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin-top: var(--space-8);
-}
-
-.footnoteLine {
-  margin-bottom: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-body-sm);
-  line-height: var(--line-height-body-sm);
-}
-
-@media (min-width: 48rem) {
-  .container {
-    padding: 0 var(--space-6);
-  }
-
-  .unitCard {
-    padding: var(--space-8);
-  }
+.searchInput:hover {
+  border-color: var(--color-primary-text);
+  background-color: var(--color-azul-50);
 }

@@ -14,35 +14,55 @@ export function Footer() {
           <div className={styles.brandBlock}>
             <BrandLogo variant="footer" surface="auto" />
             <p className={styles.description}>
-              Site para consultar os postos de saúde (UBS) e marcar consultas na
-              rede pública de Tacaratu — PE.
+              Consulte a agenda pública de saúde de Tacaratu – PE. A consulta
+              não garante vaga.
             </p>
           </div>
-
           <nav aria-label="Links do rodapé">
             <ul className={styles.linkList}>
               <li>
-                <a href="#campanha" className={styles.link}>
-                  Campanha do mês
+                <a href="/agenda" className={styles.link}>
+                  Agenda de serviços
                 </a>
               </li>
               <li>
-                <a href="#unidades" className={styles.link}>
-                  Postos de saúde
+                <a href="/#unidades" className={styles.link}>
+                  Unidades de saúde
                 </a>
               </li>
               <li>
-                <a href="#agendamento" className={styles.link}>
-                  Como marcar
+                <a href="/#agendamento" className={styles.link}>
+                  Como solicitar atendimento
                 </a>
               </li>
             </ul>
           </nav>
         </div>
-
-        <p className={styles.devNotice}>
-          Prévia em construção: os nomes, endereços e horários mostrados nesta
-          página são exemplos de teste.
+        <div id="contato" tabIndex={-1}>
+          <strong>Ajuda e contato</strong>
+          <ul className={styles.linkList}>
+            <li>
+              <a
+                className={styles.link}
+                href="https://www.tacaratu.pe.gov.br/contato"
+              >
+                Canais da Prefeitura
+              </a>
+            </li>
+            <li>
+              <a
+                className={styles.link}
+                href="https://www.tacaratu.pe.gov.br/transparencia/cidadao/ouvidoria"
+              >
+                Ouvidoria
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p className={styles.notice}>
+          Esta informação possui caráter educativo e de orientação do serviço
+          municipal, não substituindo o atendimento ou parecer médico
+          individualizado.
         </p>
       </div>
     </footer>
