@@ -36,6 +36,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <span className={styles.link}>Serviços mais procurados</span>
+              </li>
+
+              <li>
+                <span className={styles.link}>Canais de atendimento</span>
+              </li>
+              <li>
                 <a href="/painel/entrar" className={styles.link}>
                   Acesso da equipe
                 </a>
