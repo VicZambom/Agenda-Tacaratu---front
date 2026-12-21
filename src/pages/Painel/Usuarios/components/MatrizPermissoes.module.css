@@ -27,6 +27,8 @@
 .table td {
   padding: var(--space-2) var(--space-3);
   border-bottom: var(--border-width-thin) solid var(--color-divider);
+  /* O global.css quebra palavras longas; na tabela, só entre palavras. */
+  overflow-wrap: normal;
 }
 
 .table tbody tr:last-child th,

@@ -146,10 +146,12 @@
   line-height: var(--line-height-body-sm);
 }
 
-/* Três botões curtos lado a lado em uma única linha */
 .fontControls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--agenda-day-min)), 1fr)
+  );
   gap: var(--space-2);
 }
 
@@ -205,7 +207,7 @@
   font-size: var(--font-size-label-md);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-label-md);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .optionDetail {
@@ -213,7 +215,7 @@
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-label-sm);
   color: var(--color-text-secondary);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .optionDetailActive {
@@ -274,9 +276,30 @@
     right: 0;
     z-index: var(--z-popover);
     width: var(--panel-max-width);
-    max-width: calc(100vw - var(--space-8));
-    max-height: 85vh;
+    max-width: calc(var(--viewport-width) - var(--space-8));
+    max-height: calc(var(--viewport-height) - var(--header-scroll-offset));
     overflow-y: auto;
     margin-top: 0;
   }
+}
+
+.trigger,
+.optionButton,
+.panelHeader > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.panel {
+  padding: min(var(--space-4), var(--agenda-gutter));
+}
+.panelHeader {
+  flex-wrap: wrap;
+}
+.panelHeader > div {
+  flex: 1 1 var(--agenda-field-min);
+}
+
+.triggerActive:hover {
+  background-color: var(--color-azul-100);
+  color: var(--color-primary-active);
 }

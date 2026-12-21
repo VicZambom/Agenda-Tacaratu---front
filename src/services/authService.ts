@@ -10,9 +10,14 @@ import { ErroServico } from './erros';
 import {
   CODIGO_2FA_DEMONSTRACAO,
   type BancoUsuarios,
+  criarTokenRedefinicao,
+  definirSenha,
+  descartarToken,
   lerBanco,
   liberarBloqueiosVencidos,
   salvarBanco,
+  senhaConfere,
+  usuarioDoToken as idDoToken,
 } from './mock/bancoUsuariosMock';
 import { gerarId, simularLatencia } from './mock/latencia';
 
@@ -96,7 +101,7 @@ export async function entrar(
 
   const seguranca = banco.seguranca[usuario.id];
 
-  if (seguranca.senha !== senha) {
+  if (!senhaConfere(banco, usuario.id, senha)) {
     seguranca.tentativasFalhas += 1;
     if (seguranca.tentativasFalhas >= MAXIMO_TENTATIVAS_LOGIN) {
       usuario.situacao = 'bloqueado';
@@ -212,18 +217,15 @@ export async function solicitarRecuperacao(
   );
   if (!usuario || usuario.situacao === 'inativo') return {};
 
-  const token = gerarId('tok');
-  banco.seguranca[usuario.id].tokensRedefinicao = [token];
-  salvarBanco(banco);
+  const token = criarTokenRedefinicao(usuario.id);
   return import.meta.env.DEV
     ? { linkDemonstracao: `/painel/redefinir-senha?token=${token}` }
     : {};
 }
 
 function usuarioDoToken(banco: BancoUsuarios, token: string) {
-  return banco.usuarios.find((u) =>
-    banco.seguranca[u.id]?.tokensRedefinicao.includes(token),
-  );
+  const id = idDoToken(token);
+  return id ? banco.usuarios.find((u) => u.id === id) : undefined;
 }
 
 export async function validarTokenRedefinicao(
@@ -256,8 +258,8 @@ export async function redefinirSenha(
   garantirSenhaForte(novaSenha, usuario);
 
   const seguranca = banco.seguranca[usuario.id];
-  seguranca.senha = novaSenha;
-  seguranca.tokensRedefinicao = [];
+  definirSenha(banco, usuario.id, novaSenha);
+  descartarToken(token);
   seguranca.tentativasFalhas = 0;
   seguranca.sessoes = []; // Troca de senha encerra as outras sessões.
   seguranca.exigeTrocaSenha = false;
@@ -281,7 +283,7 @@ export async function alterarSenha(
   if (!usuario || !seguranca) {
     throw erro('token-invalido', 'Sua sessão terminou. Entre de novo.');
   }
-  if (seguranca.senha !== senhaAtual) {
+  if (!senhaConfere(banco, usuario.id, senhaAtual)) {
     throw erro('senha-atual-incorreta', 'A senha atual está incorreta.');
   }
   if (senhaAtual === novaSenha) {
@@ -289,7 +291,7 @@ export async function alterarSenha(
   }
   garantirSenhaForte(novaSenha, usuario);
 
-  seguranca.senha = novaSenha;
+  definirSenha(banco, usuario.id, novaSenha);
   seguranca.exigeTrocaSenha = false;
   // Mantém só a sessão atual; as demais são encerradas por segurança.
   seguranca.sessoes = seguranca.sessoes.filter((id) => id === sessao.sessaoId);

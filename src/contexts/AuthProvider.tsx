@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { CHAVE_SESSAO } from '../constants/seguranca';
+import { navegar } from '../routes/navegacao';
 import * as authService from '../services/authService';
 import type { MotivoSaida, Sessao, UsuarioSessao } from '../types';
 import { AuthContext, type ValorAuthContext } from './AuthContext';
@@ -33,7 +33,6 @@ export interface AuthProviderProps {
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const [sessao, setSessao] = useState<Sessao | null>(lerSessaoSalva);
-  const navigate = useNavigate();
 
   const iniciarSessao = useCallback((nova: Sessao) => {
     salvarSessao(nova);
@@ -60,19 +59,16 @@ export function AuthProvider({ children }: AuthProviderProps) {
     [iniciarSessao],
   );
 
-  const sair = useCallback(
-    async (motivo: MotivoSaida = 'saiu') => {
-      const atual = lerSessaoSalva();
-      salvarSessao(null);
-      setSessao(null);
-      navigate(`/painel/entrar?motivo=${motivo}`, { replace: true });
-      if (atual) {
-        // Avisar o servidor não pode impedir a saída local.
-        await authService.sair(atual).catch(() => undefined);
-      }
-    },
-    [navigate],
-  );
+  const sair = useCallback(async (motivo: MotivoSaida = 'saiu') => {
+    const atual = lerSessaoSalva();
+    salvarSessao(null);
+    setSessao(null);
+    navegar(`/painel/entrar?motivo=${motivo}`, { substituir: true });
+    if (atual) {
+      // Avisar o servidor não pode impedir a saída local.
+      await authService.sair(atual).catch(() => undefined);
+    }
+  }, []);
 
   const atualizarUsuario = useCallback((dados: Partial<UsuarioSessao>) => {
     setSessao((anterior) => {

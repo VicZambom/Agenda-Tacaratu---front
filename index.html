@@ -17,7 +17,8 @@
       media="(prefers-color-scheme: dark)"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agenda Tacaratu — Agendamento de Saúde</title>
+    <title>Agenda Saúde Digital • Tacaratu</title>
+    <meta name="referrer" content="same-origin" />
 
     <!--
       Família tipográfica definida em Design System.pdf: Lato.
@@ -27,6 +28,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"
+      media="print"
+      onload="this.media = 'all'"
       rel="stylesheet"
     />
   </head>
@@ -46,11 +49,13 @@
         <div class="vw-plugin-top-wrapper"></div>
       </div>
     </div>
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>
-      if (window.VLibras) {
-        new window.VLibras.Widget('https://vlibras.gov.br/app');
-      }
-    </script>
+    <script
+      async
+      src="https://vlibras.gov.br/app/vlibras-plugin.js"
+      onload="
+        if (window.VLibras)
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+      "
+    ></script>
   </body>
 </html>

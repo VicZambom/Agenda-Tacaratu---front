@@ -20,6 +20,13 @@
    ========================================================================== */
 
 :root {
+  --page-min-height: 100vh;
+  --viewport-width: 100vw;
+  --viewport-height: 100dvh;
+  --dialog-max-height: 90vh;
+  --header-max-height: 90dvh;
+  --header-mobile-max-height: 65dvh;
+
   /* ------------------------------------------------------------------------
      1. CORES — PALETA BASE (FIEL AO DESIGN SYSTEM.PDF) E TOKENS SEMÂNTICOS
      ------------------------------------------------------------------------ */
@@ -246,7 +253,10 @@
   --focus-ring-offset: 2px; /* PDF: afastamento de 2px */
 
   /* Alvo mínimo de toque (PDF: 44×44px) */
-  --size-touch-min: 2.75rem;
+  --size-touch-min: max(44px, 2.75rem);
+  --agenda-field-min: 12rem;
+  --agenda-day-min: 6rem;
+  --agenda-gutter: min(4vw, var(--space-6));
 
   /* Transição suave (desativada em prefers-reduced-motion) */
   --transition-fast: 150ms ease; /* [PLACEHOLDER] */
@@ -279,7 +289,7 @@
   --modal-max-width: 34rem; /* [PLACEHOLDER] largura máxima do modal acessível */
   --panel-max-width: 24rem; /* [PLACEHOLDER] largura máxima do painel de acessibilidade */
   --measure-text-wide: 66ch; /* [PLACEHOLDER] largura confortável de parágrafos */
-  --header-scroll-offset: 5.5rem; /* [PLACEHOLDER] compensação de âncoras sob o cabeçalho fixo */
+  --header-scroll-offset: 8rem; /* [PLACEHOLDER] compensação de âncoras sob o cabeçalho fixo */
   --icon-size-sm: 1rem; /* [PLACEHOLDER] 16px — alinhado à regra de ícones compactos do PDF */
   --icon-size-md: 1.25rem; /* [PLACEHOLDER] 20px — alinhado à regra de ícones padrão do PDF */
   --logo-height-compact: 2rem; /* [PLACEHOLDER] altura da logo em cards/blocos compactos */
@@ -291,22 +301,20 @@
   --z-skip-link: 60; /* [PLACEHOLDER] camada do link "Pular para o conteúdo" */
 
   /* ------------------------------------------------------------------------
-     6. COMPLEMENTOS DA AGENDA, AUTENTICAÇÃO E PAINEL ADMINISTRATIVO
-     Tokens criados para as telas T-04/T-05 (agenda), T-13 (autenticação) e
-     T-21 (usuários e perfis). Reaproveitam a paleta oficial acima.
+     6. COMPLEMENTOS DA AUTENTICAÇÃO E DO PAINEL ADMINISTRATIVO
+     Tokens criados para as telas T-13 (autenticação) e T-21 (usuários e
+     perfis). Reaproveitam a paleta oficial acima.
      ------------------------------------------------------------------------ */
   --color-neutral-bg: var(
     --color-surface-subtle
-  ); /* fundo de status neutro (encerrado); acompanha os modos de contraste */
+  ); /* fundo de status neutro (ex.: desativado); acompanha os modos de contraste */
   --color-neutral-text: var(
     --color-text-secondary
   ); /* texto de status neutro */
   --sidebar-width: 16rem; /* [PLACEHOLDER] largura do menu lateral do painel */
   --auth-card-max-width: 28rem; /* [PLACEHOLDER] largura do cartão de login */
   --form-max-width: 48rem; /* [PLACEHOLDER] largura máxima de formulários do painel */
-  --calendar-day-min-height: 8rem; /* [PLACEHOLDER] altura mínima das colunas da semana */
   --skeleton-height: 0.75rem; /* [PLACEHOLDER] altura das linhas do carregamento */
   --code-input-max-width: 12rem; /* [PLACEHOLDER] campo do código de 6 dígitos */
   --table-min-width: 44rem; /* [PLACEHOLDER] largura mínima da matriz de permissões antes de rolar */
-  --z-toast: 55; /* [PLACEHOLDER] camada dos avisos flutuantes */
 }

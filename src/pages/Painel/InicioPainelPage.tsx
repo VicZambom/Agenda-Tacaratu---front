@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Badge } from '../../components/Badge/Badge';
 import { Icon } from '../../components/Icon/Icon';
 import { PageHeader } from '../../components/PageHeader/PageHeader';
@@ -43,7 +42,7 @@ export function InicioPainelPage() {
             const acoes = usuario.permissoes[item.modulo!] ?? [];
             return (
               <li key={item.para}>
-                <Link to={item.para} className={styles.shortcut}>
+                <a href={item.para} className={styles.shortcut}>
                   <span className={styles.shortcutIcon}>
                     <Icon nome={item.icone} tamanho="lg" />
                   </span>
@@ -59,7 +58,7 @@ export function InicioPainelPage() {
                         .join(', ')}
                     </span>
                   </span>
-                </Link>
+                </a>
               </li>
             );
           })}

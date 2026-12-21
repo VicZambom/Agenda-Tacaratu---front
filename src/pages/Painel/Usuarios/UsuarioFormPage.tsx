@@ -1,5 +1,4 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Alert } from '../../../components/Alert/Alert';
 import { Breadcrumb } from '../../../components/Breadcrumb/Breadcrumb';
 import { Button } from '../../../components/Button/Button';
@@ -21,19 +20,18 @@ import {
 import { useAuth, usePermissao } from '../../../hooks/useAuth';
 import { useConsulta } from '../../../hooks/useConsulta';
 import { useTituloPagina } from '../../../hooks/useTituloPagina';
-import { listarOpcoesFiltro } from '../../../services/agendaService';
+import { navegar } from '../../../routes/navegacao';
 import { ErroServico, mensagemDoErro } from '../../../services/erros';
 import {
   atualizarUsuario,
   buscarUsuario,
   criarUsuario,
 } from '../../../services/usuariosService';
-import type {
-  PerfilUsuario,
-  PermissoesUsuario,
-  UnidadeAgenda,
-  Usuario,
-} from '../../../types';
+import {
+  listarUnidades,
+  type UnidadeResumo,
+} from '../../../services/unidadesService';
+import type { PerfilUsuario, PermissoesUsuario, Usuario } from '../../../types';
 import { emailValido } from '../../../utils/texto';
 import { MatrizPermissoes } from './components/MatrizPermissoes';
 import { PainelSegurancaUsuario } from './components/PainelSegurancaUsuario';
@@ -45,13 +43,12 @@ import styles from './UsuarioForm.module.css';
  * perfil (RF-003), permissões por módulo com menor privilégio e separação
  * de funções (RNF-SEG-04) e ações de segurança do acesso (RNF-SEG-03).
  */
-export function UsuarioFormPage() {
-  const { id } = useParams();
+export function UsuarioFormPage({ id }: { id?: string }) {
   const edicao = Boolean(id);
   const consulta = useConsulta(`usuario-${id ?? 'novo'}`, () =>
     id ? buscarUsuario(id) : Promise.resolve(null),
   );
-  const unidades = useConsulta('unidades', listarOpcoesFiltro);
+  const unidades = useConsulta('unidades', listarUnidades);
   useTituloPagina(
     edicao
       ? `Editar ${consulta.dados?.nome ?? 'usuário'}`
@@ -70,7 +67,7 @@ export function UsuarioFormPage() {
         titulo="Usuário não encontrado"
         descricao="Ele pode ter sido removido. Volte para a lista de usuários."
         acao={
-          <ButtonLink to="/painel/usuarios">Voltar para a lista</ButtonLink>
+          <ButtonLink href="/painel/usuarios">Voltar para a lista</ButtonLink>
         }
       />
     );
@@ -80,14 +77,14 @@ export function UsuarioFormPage() {
     <FormularioUsuario
       key={id ?? 'novo'}
       usuarioInicial={consulta.dados ?? null}
-      unidades={unidades.dados?.unidades ?? []}
+      unidades={unidades.dados ?? []}
     />
   );
 }
 
 interface FormularioUsuarioProps {
   usuarioInicial: Usuario | null;
-  unidades: UnidadeAgenda[];
+  unidades: UnidadeResumo[];
 }
 
 interface ErrosFormulario {
@@ -100,7 +97,6 @@ function FormularioUsuario({
   usuarioInicial,
   unidades,
 }: FormularioUsuarioProps) {
-  const navigate = useNavigate();
   const { usuario: logado, atualizarUsuario: atualizarSessao } = useAuth();
   const podeGerenciar = usePermissao('usuarios', 'gerenciar');
   const edicao = usuarioInicial !== null;
@@ -189,13 +185,13 @@ function FormularioUsuario({
             permissoes: salvo.permissoes,
           });
         }
-        navigate('/painel/usuarios', {
-          state: { mensagem: `Alterações de ${salvo.nome} salvas.` },
+        navegar('/painel/usuarios', {
+          estado: { mensagem: `Alterações de ${salvo.nome} salvas.` },
         });
       } else {
         const criado = await criarUsuario(dados);
-        navigate('/painel/usuarios', {
-          state: {
+        navegar('/painel/usuarios', {
+          estado: {
             mensagem: `Cadastro de ${criado.nome} criado. Enviamos um convite para ${criado.email} criar a senha.`,
           },
         });
@@ -403,9 +399,9 @@ function FormularioUsuario({
               >
                 {edicao ? 'Salvar alterações' : 'Cadastrar e enviar convite'}
               </Button>
-              <Link to="/painel/usuarios" className={styles.cancel}>
+              <a href="/painel/usuarios" className={styles.cancel}>
                 Cancelar
-              </Link>
+              </a>
             </div>
           )}
         </form>

@@ -1,5 +1,4 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { TextField } from '../../components/Form/TextField';
@@ -64,16 +63,16 @@ export function RecuperarSenhaPage() {
         {linkDemonstracao && (
           <p className={styles.demo}>
             Demonstração:{' '}
-            <Link to={linkDemonstracao}>abrir o link de redefinição</Link>
+            <a href={linkDemonstracao}>abrir o link de redefinição</a>
           </p>
         )}
         <div className={styles.actions}>
           <Button variant="outline" fullWidth onClick={() => setEnviado(false)}>
             Pedir um novo link
           </Button>
-          <Link to="/painel/entrar" className={styles.inlineLink}>
+          <a href="/painel/entrar" className={styles.inlineLink}>
             Voltar para entrar
-          </Link>
+          </a>
         </div>
       </div>
     );
@@ -122,10 +121,10 @@ export function RecuperarSenhaPage() {
         >
           Enviar link
         </Button>
-        <Link to="/painel/entrar" className={styles.inlineLink}>
+        <a href="/painel/entrar" className={styles.inlineLink}>
           <Icon nome="voltar" tamanho="sm" />
           &nbsp;Voltar para entrar
-        </Link>
+        </a>
       </div>
     </form>
   );

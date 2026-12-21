@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
 import type { ControlesAcessibilidade } from '../../types';
 import { AccessibilityMenu } from '../AccessibilityMenu/AccessibilityMenu';
 import { BrandLogo } from '../BrandLogo/BrandLogo';
@@ -12,9 +11,9 @@ export interface HeaderProps {
 }
 
 /**
- * Cabeçalho institucional da área pública (landing page e agenda).
+ * Cabeçalho institucional da landing page.
  * Inclui o link "Pular para o conteúdo principal", a logo oficial com troca
- * automática para o tema escuro, links âncora (prefixados com "/" para funcionar fora da Home), link da agenda, painel de acessibilidade e acesso.
+ * automática para o tema escuro, links âncora, painel de acessibilidade e acesso.
  */
 export function Header({
   controlesAcessibilidade,
@@ -22,23 +21,59 @@ export function Header({
 }: HeaderProps) {
   const [menuAberto, setMenuAberto] = useState(false);
 
+  const toggle = useRef<HTMLButtonElement>(null);
   const fecharMenu = () => setMenuAberto(false);
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const mudar = () => setOnline(navigator.onLine);
+    window.addEventListener('online', mudar);
+    window.addEventListener('offline', mudar);
+    return () => {
+      window.removeEventListener('online', mudar);
+      window.removeEventListener('offline', mudar);
+    };
+  }, []);
 
   const handleAbrirAcesso = () => {
     setMenuAberto(false);
+    if (toggle.current?.offsetWidth) toggle.current.focus();
     onAbrirAcesso();
   };
 
   return (
-    <header className={styles.header}>
+    <header
+      className={styles.header}
+      onKeyDown={(e) => {
+        if (
+          e.key === 'Escape' &&
+          menuAberto &&
+          !document.getElementById('painel-acessibilidade')
+        ) {
+          fecharMenu();
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          fecharMenu();
+      }}
+    >
       <a href="#conteudo-principal" className={styles.skipLink}>
         Pular para o conteúdo principal
       </a>
 
+      <div className={styles.barra}>
+        <div>
+          <span>
+            Tacaratu – PE • Secretaria Municipal de Saúde • COMPET Superior
+          </span>
+          <span role="status">{online ? 'Conectado' : 'Sem conexão'}</span>
+        </div>
+      </div>
       <div className={styles.container}>
         <div className={styles.topRow}>
           <a
-            href="/#campanha"
+            href="/"
             className={styles.brand}
             aria-label="Agenda Tacaratu — início"
             onClick={fecharMenu}
@@ -48,6 +83,7 @@ export function Header({
 
           <button
             type="button"
+            ref={toggle}
             className={styles.menuToggle}
             aria-expanded={menuAberto}
             aria-controls="menu-navegacao-principal"
@@ -90,49 +126,38 @@ export function Header({
           className={`${styles.nav} ${menuAberto ? styles.navOpen : ''}`.trim()}
         >
           <ul className={styles.navList}>
-            <li>
-              <a
-                href="/#campanha"
-                className={styles.navLink}
-                onClick={fecharMenu}
-              >
-                Campanha
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#unidades"
-                className={styles.navLink}
-                onClick={fecharMenu}
-              >
-                Postos de saúde
-              </a>
-            </li>
-            <li>
-              <Link
-                to="/agenda"
-                className={styles.navLink}
-                onClick={fecharMenu}
-              >
-                Agenda de serviços
-              </Link>
-            </li>
-            <li>
-              <a
-                href="/#agendamento"
-                className={styles.navLink}
-                onClick={fecharMenu}
-              >
-                Como marcar
-              </a>
-            </li>
+            {[
+              ['/', 'Início'],
+              ['/#campanha', 'Campanhas'],
+              ['/agenda', 'Agenda'],
+              ['/#agendamento', 'Conteúdos'],
+              ['/#unidades', 'Serviços'],
+              ['/#contato', 'Ajuda/Contato'],
+            ].map(([href, texto]) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className={styles.navLink}
+                  aria-current={
+                    (location.pathname.startsWith('/agenda') &&
+                      href === '/agenda') ||
+                    (location.pathname === '/' && href === '/')
+                      ? 'page'
+                      : undefined
+                  }
+                  onClick={fecharMenu}
+                >
+                  {texto}
+                </a>
+              </li>
+            ))}
           </ul>
 
           <div className={styles.navTools}>
             <AccessibilityMenu controles={controlesAcessibilidade} />
 
             <Button variant="outline" onClick={handleAbrirAcesso}>
-              Entrar ou criar conta
+              Minha conta
             </Button>
           </div>
         </nav>

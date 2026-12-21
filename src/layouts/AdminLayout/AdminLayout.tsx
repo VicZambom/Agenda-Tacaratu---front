@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useState, type ReactNode } from 'react';
 import { AccessibilityMenu } from '../../components/AccessibilityMenu/AccessibilityMenu';
 import { BrandLogo } from '../../components/BrandLogo/BrandLogo';
 import { Button } from '../../components/Button/Button';
@@ -12,6 +11,7 @@ import { useFocoAoNavegar } from '../../hooks/useFocoAoNavegar';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useMonitorSessao } from '../../hooks/useMonitorSessao';
 import { formatarContagem } from '../../utils/datas';
+import { useRota } from '../../routes/navegacao';
 import { iniciais } from '../../utils/texto';
 import styles from './AdminLayout.module.css';
 import { MENU_PAINEL } from './menuPainel';
@@ -24,12 +24,13 @@ import { MENU_PAINEL } from './menuPainel';
  * só, com a marca e o botão Menu, como no site público. Os dados da conta, a
  * Acessibilidade e o Sair passam para dentro do menu.
  */
-export function AdminLayout() {
+export function AdminLayout({ children }: { children: ReactNode }) {
   const controlesAcessibilidade = useAccessibility();
   const { usuario, sair } = useAuth();
   const { avisoAberto, segundosRestantes, continuar } = useMonitorSessao();
   const [menuAberto, setMenuAberto] = useState(false);
   const telaLarga = useMediaQuery('(min-width: 64rem)');
+  const { pathname } = useRota();
   useFocoAoNavegar();
 
   if (!usuario) return null;
@@ -37,6 +38,18 @@ export function AdminLayout() {
   const itensVisiveis = MENU_PAINEL.filter(
     (item) => !item.modulo || temPermissao(usuario.permissoes, item.modulo),
   );
+
+  /** Item do menu da página atual: negrito + barra + aria-current. */
+  const propsDoLink = (para: string, exato = false) => {
+    const ativo = exato
+      ? pathname === para
+      : pathname === para || pathname.startsWith(`${para}/`);
+    return {
+      className:
+        `${styles.navLink} ${ativo ? styles.navLinkActive : ''}`.trim(),
+      'aria-current': ativo ? ('page' as const) : undefined,
+    };
+  };
 
   const dadosDaConta = (
     <div className={styles.userChip}>
@@ -57,14 +70,14 @@ export function AdminLayout() {
       </a>
 
       <header className={styles.topBar}>
-        <Link
-          to="/painel"
+        <a
+          href="/painel"
           className={styles.brand}
           aria-label="Painel da equipe — início"
         >
           <BrandLogo variant="compact" surface="auto" alt="" />
           <span className={styles.brandLabel}>Painel da equipe</span>
-        </Link>
+        </a>
 
         {telaLarga ? (
           <div className={styles.topRight}>
@@ -109,37 +122,32 @@ export function AdminLayout() {
           <ul className={styles.navList}>
             {itensVisiveis.map((item) => (
               <li key={item.para}>
-                <NavLink
-                  to={item.para}
-                  end={item.exato}
-                  className={({ isActive }) =>
-                    `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`.trim()
-                  }
+                <a
+                  href={item.para}
+                  {...propsDoLink(item.para, item.exato)}
                   onClick={() => setMenuAberto(false)}
                 >
                   <Icon nome={item.icone} />
                   <span>{item.rotulo}</span>
-                </NavLink>
+                </a>
               </li>
             ))}
           </ul>
 
           <div className={styles.navFooter}>
             <p className={styles.navFooterTitle}>Minha conta</p>
-            <NavLink
-              to="/painel/alterar-senha"
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`.trim()
-              }
+            <a
+              href="/painel/alterar-senha"
+              {...propsDoLink('/painel/alterar-senha', true)}
               onClick={() => setMenuAberto(false)}
             >
               <Icon nome="chave" />
               <span>Alterar senha</span>
-            </NavLink>
-            <Link to="/" className={styles.navLink}>
+            </a>
+            <a href="/" className={styles.navLink}>
               <Icon nome="externo" />
               <span>Ver o site público</span>
-            </Link>
+            </a>
             {!telaLarga && (
               <button
                 type="button"
@@ -154,7 +162,7 @@ export function AdminLayout() {
         </nav>
 
         <main id="conteudo-principal" tabIndex={-1} className={styles.main}>
-          <Outlet />
+          {children}
         </main>
       </div>
 

@@ -12,7 +12,9 @@ export function AcessoNegadoPage() {
         icone="cadeado"
         titulo="Você não tem acesso a esta área"
         descricao="Seu perfil não inclui esta permissão. Se precisar dela para o seu trabalho, peça à administração da plataforma."
-        acao={<ButtonLink to="/painel">Ir para o início do painel</ButtonLink>}
+        acao={
+          <ButtonLink href="/painel">Ir para o início do painel</ButtonLink>
+        }
       />
     </div>
   );

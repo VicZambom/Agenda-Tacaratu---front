@@ -16,6 +16,7 @@ import {
   lerBanco,
   liberarBloqueiosVencidos,
   salvarBanco,
+  criarTokenRedefinicao,
 } from './mock/bancoUsuariosMock';
 import { gerarId, simularLatencia } from './mock/latencia';
 
@@ -140,12 +141,12 @@ export async function criarUsuario(dados: DadosUsuario): Promise<Usuario> {
   };
   banco.usuarios.push(usuario);
   banco.seguranca[usuario.id] = {
-    senha: null,
+    possuiSenha: false,
     tentativasFalhas: 0,
     sessoes: [],
     exigeTrocaSenha: false,
-    tokensRedefinicao: [gerarId('tok')],
   };
+  criarTokenRedefinicao(usuario.id); // convite para criar a senha
   salvarBanco(banco);
   return usuario;
 }
@@ -217,7 +218,7 @@ export function desativarUsuario(id: string, idUsuarioLogado: string) {
 
 export function reativarUsuario(id: string) {
   return alterar(id, (usuario, banco) => {
-    usuario.situacao = banco.seguranca[id].senha ? 'ativo' : 'pendente';
+    usuario.situacao = banco.seguranca[id].possuiSenha ? 'ativo' : 'pendente';
   });
 }
 
@@ -237,13 +238,13 @@ export function encerrarSessoes(id: string) {
 }
 
 export function reenviarConvite(id: string) {
-  return alterar(id, (_usuario, banco) => {
-    banco.seguranca[id].tokensRedefinicao = [gerarId('tok')];
+  return alterar(id, () => {
+    criarTokenRedefinicao(id);
   });
 }
 
 export function enviarRedefinicaoSenha(id: string) {
-  return alterar(id, (_usuario, banco) => {
-    banco.seguranca[id].tokensRedefinicao = [gerarId('tok')];
+  return alterar(id, () => {
+    criarTokenRedefinicao(id);
   });
 }

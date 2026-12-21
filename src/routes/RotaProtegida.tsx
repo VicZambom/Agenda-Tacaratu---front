@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
 import { temPermissao } from '../constants/permissoes';
 import { useAuth } from '../hooks/useAuth';
 import { AcessoNegadoPage } from '../pages/Erros/AcessoNegadoPage';
 import type { AcaoPermissao, ModuloSistema } from '../types';
+import { useRota } from './navegacao';
+import { Redirecionar } from './Redirecionar';
 
 export interface RotaProtegidaProps {
   children: ReactNode;
@@ -22,14 +23,13 @@ export interface RotaProtegidaProps {
  */
 export function RotaProtegida({ children, permissao }: RotaProtegidaProps) {
   const { usuario } = useAuth();
-  const location = useLocation();
+  const location = useRota();
 
   if (!usuario) {
     return (
-      <Navigate
-        to="/painel/entrar"
-        replace
-        state={{ de: `${location.pathname}${location.search}` }}
+      <Redirecionar
+        para="/painel/entrar"
+        estado={{ de: `${location.pathname}${location.search}` }}
       />
     );
   }
@@ -38,7 +38,7 @@ export function RotaProtegida({ children, permissao }: RotaProtegidaProps) {
     usuario.exigeTrocaSenha &&
     location.pathname !== '/painel/alterar-senha'
   ) {
-    return <Navigate to="/painel/alterar-senha" replace />;
+    return <Redirecionar para="/painel/alterar-senha" />;
   }
 
   if (

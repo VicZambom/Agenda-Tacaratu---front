@@ -95,3 +95,33 @@ body.modal-open {
     scroll-behavior: auto !important;
   }
 }
+
+body {
+  overflow-wrap: anywhere;
+}
+:where(a, button, input, select, [tabindex], section) {
+  scroll-margin-block: var(--header-scroll-offset) var(--space-6);
+}
+button {
+  max-width: 100%;
+}
+
+@media print {
+  html:has(#grade-impressao) {
+    font-size: 100%;
+    color-scheme: light;
+  }
+  body:has(#grade-impressao) {
+    padding: 0;
+    background: var(--color-branco);
+  }
+  body:has(#grade-impressao) :is(header, footer, [vw]) {
+    display: none !important;
+  }
+}
+
+a:hover,
+button:hover:not(:disabled),
+summary:hover {
+  text-decoration-thickness: var(--border-width-medium);
+}

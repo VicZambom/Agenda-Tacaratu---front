@@ -128,6 +128,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  /* O global.css quebra palavras longas; aqui "Editar" deve ficar inteiro. */
+  overflow-wrap: normal;
+  white-space: nowrap;
   min-height: var(--size-touch-min);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);

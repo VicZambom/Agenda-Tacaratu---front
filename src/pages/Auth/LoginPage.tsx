@@ -1,11 +1,4 @@
 import { useRef, useState, type FormEvent } from 'react';
-import {
-  Link,
-  Navigate,
-  useLocation,
-  useNavigate,
-  useSearchParams,
-} from 'react-router-dom';
 import { Alert, type TomAlerta } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { PasswordField } from '../../components/Form/PasswordField';
@@ -18,6 +11,8 @@ import {
 } from '../../constants/seguranca';
 import { useAuth } from '../../hooks/useAuth';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { navegar, useParametrosBusca, useRota } from '../../routes/navegacao';
+import { Redirecionar } from '../../routes/Redirecionar';
 import { ErroServico } from '../../services/erros';
 import {
   CODIGO_2FA_DEMONSTRACAO,
@@ -70,9 +65,8 @@ interface ErrosCampos {
 export function LoginPage() {
   useTituloPagina('Entrar no painel');
   const { autenticado, entrar, confirmarSegundoFator } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [params] = useSearchParams();
+  const location = useRota();
+  const [params] = useParametrosBusca();
 
   const [etapa, setEtapa] = useState<Etapa>({ tipo: 'credenciais' });
   const [email, setEmail] = useState('');
@@ -91,10 +85,10 @@ export function LoginPage() {
 
   const motivo = params.get('motivo') as MotivoSaida | null;
   const avisoSaida = motivo && AVISOS_SAIDA[motivo];
-  const destino = (location.state as { de?: string } | null)?.de ?? '/painel';
+  const destino = (location.estado as { de?: string } | null)?.de ?? '/painel';
 
   if (autenticado) {
-    return <Navigate to={destino} replace />;
+    return <Redirecionar para={destino} />;
   }
 
   const tratarErro = (erro: unknown) => {
@@ -135,7 +129,7 @@ export function LoginPage() {
         // Espera a nova etapa aparecer antes de mover o foco.
         window.setTimeout(() => refCodigo.current?.focus(), 0);
       } else {
-        navigate(destino, { replace: true });
+        navegar(destino, { substituir: true });
       }
     } catch (erro) {
       tratarErro(erro);
@@ -159,7 +153,7 @@ export function LoginPage() {
     setEnviando(true);
     try {
       await confirmarSegundoFator(etapa.desafioId, codigo);
-      navigate(destino, { replace: true });
+      navegar(destino, { substituir: true });
     } catch (erro) {
       tratarErro(erro);
       setCodigo('');
@@ -190,9 +184,9 @@ export function LoginPage() {
       }
       acoes={
         erroEnvio.codigo === 'conta-bloqueada' ? (
-          <Link to="/painel/recuperar-senha" className={styles.inlineLink}>
+          <a href="/painel/recuperar-senha" className={styles.inlineLink}>
             Criar uma nova senha
-          </Link>
+          </a>
         ) : undefined
       }
     >
@@ -307,9 +301,9 @@ export function LoginPage() {
       />
 
       <div className={styles.rowBetween}>
-        <Link to="/painel/recuperar-senha" className={styles.inlineLink}>
+        <a href="/painel/recuperar-senha" className={styles.inlineLink}>
           Esqueci minha senha
-        </Link>
+        </a>
       </div>
 
       <Button

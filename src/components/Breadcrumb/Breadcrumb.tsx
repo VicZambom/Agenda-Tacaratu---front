@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import styles from './Breadcrumb.module.css';
 
 export interface ItemBreadcrumb {
@@ -9,7 +8,7 @@ export interface ItemBreadcrumb {
 
 /**
  * Trilha de retorno (RF-006). Os links podem carregar os filtros da busca
- * (ex.: "/agenda?unidade=...") para voltar sem reiniciar a consulta.
+ * (ex.: "/painel/usuarios?perfil=...") para voltar sem reiniciar a consulta.
  */
 export function Breadcrumb({ itens }: { itens: ItemBreadcrumb[] }) {
   return (
@@ -27,9 +26,9 @@ export function Breadcrumb({ itens }: { itens: ItemBreadcrumb[] }) {
                   {item.rotulo}
                 </span>
               ) : (
-                <Link to={item.para} className={styles.link}>
+                <a href={item.para} className={styles.link}>
                   {item.rotulo}
-                </Link>
+                </a>
               )}
             </li>
           );

@@ -19,17 +19,6 @@ export type {
   UnidadeSaude,
 } from './saude';
 export type {
-  CanalOficial,
-  FiltrosAgenda,
-  LancamentoAgenda,
-  LancamentoComUnidade,
-  ModalidadeAtendimento,
-  OpcoesFiltroAgenda,
-  SituacaoLancamento,
-  UnidadeAgenda,
-  VisualizacaoAgenda,
-} from './agenda';
-export type {
   CodigoErroAuth,
   MotivoSaida,
   ResultadoLogin,

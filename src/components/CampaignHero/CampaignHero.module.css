@@ -207,3 +207,7 @@
     line-height: var(--line-height-display);
   }
 }
+.revisao {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-secondary);
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useRota } from '../routes/navegacao';
 
 /**
  * Ao trocar de rota, leva o foco para o conteúdo principal e volta ao topo.
@@ -8,7 +8,7 @@ import { useLocation } from 'react-router-dom';
  * Mudanças só nos filtros (query string) não movem o foco.
  */
 export function useFocoAoNavegar(idConteudo = 'conteudo-principal') {
-  const { pathname } = useLocation();
+  const { pathname } = useRota();
   const primeiraRenderizacao = useRef(true);
 
   useEffect(() => {

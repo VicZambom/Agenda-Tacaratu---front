@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import { AccessibilityMenu } from '../../components/AccessibilityMenu/AccessibilityMenu';
 import { BrandLogo } from '../../components/BrandLogo/BrandLogo';
 import { useAccessibility } from '../../hooks/useAccessibility';
@@ -10,7 +10,7 @@ import styles from './AuthLayout.module.css';
  * redefinir senha. Cartão central simples, com a marca e o menu de
  * acessibilidade sempre disponíveis.
  */
-export function AuthLayout() {
+export function AuthLayout({ children }: { children: ReactNode }) {
   const controlesAcessibilidade = useAccessibility();
   useFocoAoNavegar();
 
@@ -21,13 +21,13 @@ export function AuthLayout() {
       </a>
 
       <header className={styles.header}>
-        <Link
-          to="/"
+        <a
+          href="/"
           className={styles.brand}
           aria-label="Agenda Tacaratu — voltar ao site"
         >
           <BrandLogo variant="header" surface="auto" alt="" />
-        </Link>
+        </a>
         <AccessibilityMenu controles={controlesAcessibilidade} />
       </header>
 
@@ -45,11 +45,9 @@ export function AuthLayout() {
         </aside>
 
         <main id="conteudo-principal" tabIndex={-1} className={styles.main}>
-          <div className={styles.card}>
-            <Outlet />
-          </div>
+          <div className={styles.card}>{children}</div>
           <p className={styles.backLink}>
-            <Link to="/">Voltar para o site da Agenda Saúde</Link>
+            <a href="/">Voltar para o site da Agenda Saúde</a>
           </p>
         </main>
       </div>

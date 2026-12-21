@@ -1,10 +1,4 @@
 import { useEffect, useState } from 'react';
-import {
-  Link,
-  useLocation,
-  useNavigate,
-  useSearchParams,
-} from 'react-router-dom';
 import { Alert } from '../../../components/Alert/Alert';
 import { Badge } from '../../../components/Badge/Badge';
 import { SituacaoAcessoBadge } from '../../../components/Badge/SituacaoAcessoBadge';
@@ -26,8 +20,13 @@ import {
 import { usePermissao } from '../../../hooks/useAuth';
 import { useConsulta } from '../../../hooks/useConsulta';
 import { useTituloPagina } from '../../../hooks/useTituloPagina';
+import {
+  navegar,
+  useParametrosBusca,
+  useRota,
+} from '../../../routes/navegacao';
 import { useValorAtrasado } from '../../../hooks/useValorAtrasado';
-import { listarOpcoesFiltro } from '../../../services/agendaService';
+import { listarUnidades } from '../../../services/unidadesService';
 import { listarUsuarios } from '../../../services/usuariosService';
 import type { PerfilUsuario, SituacaoAcesso } from '../../../types';
 import { formatarDataHora } from '../../../utils/datas';
@@ -43,18 +42,17 @@ const POR_PAGINA = 8;
 export function UsuariosPage() {
   useTituloPagina('Usuários e perfis');
   const podeGerenciar = usePermissao('usuarios', 'gerenciar');
-  const [params, setParams] = useSearchParams();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const [params, setParams] = useParametrosBusca();
+  const location = useRota();
 
   const [mensagem] = useState<string | undefined>(
-    (location.state as { mensagem?: string } | null)?.mensagem,
+    (location.estado as { mensagem?: string } | null)?.mensagem,
   );
   // Limpa a mensagem do histórico para não reaparecer ao recarregar a página.
   useEffect(() => {
-    if (location.state)
-      navigate(`${location.pathname}${location.search}`, { replace: true });
-  }, [location.state, location.pathname, location.search, navigate]);
+    if (location.estado)
+      navegar(`${location.pathname}${location.search}`, { substituir: true });
+  }, [location.estado, location.pathname, location.search]);
 
   const [busca, setBusca] = useState(params.get('busca') ?? '');
   const buscaAtrasada = useValorAtrasado(busca.trim());
@@ -72,7 +70,7 @@ export function UsuariosPage() {
         );
         return novos;
       },
-      { replace: true },
+      { substituir: true },
     );
 
   // Leva o texto da busca para a URL quando a pessoa para de digitar.
@@ -88,7 +86,7 @@ export function UsuariosPage() {
         novos.delete('pagina');
         return novos;
       },
-      { replace: true },
+      { substituir: true },
     );
   }, [buscaAtrasada, setParams]);
 
@@ -102,10 +100,10 @@ export function UsuariosPage() {
   const consulta = useConsulta(JSON.stringify(filtros), () =>
     listarUsuarios(filtros),
   );
-  const unidades = useConsulta('unidades', listarOpcoesFiltro);
+  const unidades = useConsulta('unidades', listarUnidades);
   const nomeUnidade = (id?: string) =>
     id
-      ? (unidades.dados?.unidades.find((u) => u.id === id)?.nome ?? '—')
+      ? (unidades.dados?.find((u) => u.id === id)?.nome ?? '—')
       : 'Secretaria (todas)';
 
   const resultado = consulta.dados;
@@ -120,19 +118,14 @@ export function UsuariosPage() {
         descricao="Cadastre a equipe, defina o perfil de cada pessoa e acompanhe a situação do acesso."
         acoes={
           <>
-            <ButtonLink
-              to="/painel/usuarios/perfis"
-              variant="outline"
-              icone={<Icon nome="escudo" />}
-            >
-              Ver perfis e permissões
+            <ButtonLink href="/painel/usuarios/perfis" variant="outline">
+              <Icon nome="escudo" />
+              <span>Ver perfis e permissões</span>
             </ButtonLink>
             {podeGerenciar && (
-              <ButtonLink
-                to="/painel/usuarios/novo"
-                icone={<Icon nome="mais" />}
-              >
-                Cadastrar usuário
+              <ButtonLink href="/painel/usuarios/novo">
+                <Icon nome="mais" />
+                <span>Cadastrar usuário</span>
               </ButtonLink>
             )}
           </>
@@ -227,7 +220,7 @@ export function UsuariosPage() {
                 variant="outline"
                 onClick={() => {
                   setBusca('');
-                  setParams({}, { replace: true });
+                  setParams({}, { substituir: true });
                 }}
               >
                 Limpar busca e filtros
@@ -296,8 +289,8 @@ export function UsuariosPage() {
                       : 'Nunca entrou'}
                   </td>
                   <td className={styles.actionsCell}>
-                    <Link
-                      to={`/painel/usuarios/${u.id}`}
+                    <a
+                      href={`/painel/usuarios/${u.id}`}
                       className={styles.rowAction}
                     >
                       <Icon
@@ -306,7 +299,7 @@ export function UsuariosPage() {
                       />
                       {podeGerenciar ? 'Editar' : 'Ver'}
                       <span className="sr-only"> {u.nome}</span>
-                    </Link>
+                    </a>
                   </td>
                 </tr>
               ))}

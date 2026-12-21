@@ -13,7 +13,7 @@ export function NaoEncontradaPage() {
         icone="buscar"
         titulo="Não achamos este endereço"
         descricao="O link pode estar errado ou a página mudou de lugar."
-        acao={<ButtonLink to="/">Voltar para o início</ButtonLink>}
+        acao={<ButtonLink href="/">Voltar para o início</ButtonLink>}
       />
     </div>
   );

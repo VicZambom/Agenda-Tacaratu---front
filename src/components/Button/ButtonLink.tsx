@@ -1,65 +1,19 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { classesBotao, type VarianteBotao } from './classesBotao';
+import type { ComponentPropsWithoutRef } from 'react';
+import type { ButtonProps } from './Button';
+import styles from './ButtonLink.module.css';
 
-export interface ButtonLinkProps {
-  children: ReactNode;
-  /** Rota interna (ex.: "/agenda") ou endereço externo quando `externo`. */
-  to: string;
-  variant?: VarianteBotao;
-  fullWidth?: boolean;
-  icone?: ReactNode;
-  /** Abre em nova aba com rel seguro e avisa o leitor de tela. */
-  externo?: boolean;
-  onClick?: () => void;
-  tamanho?: 'md' | 'sm';
-  ariaLabel?: string;
-}
+interface ButtonLinkProps
+  extends
+    ComponentPropsWithoutRef<'a'>,
+    Pick<ButtonProps, 'variant' | 'fullWidth'> {}
 
-/**
- * Link com aparência de botão. Use quando a ação NAVEGA para outra página
- * (semântica de link), e <Button> quando a ação acontece na própria tela.
- */
 export function ButtonLink({
-  children,
-  to,
   variant = 'primary',
-  fullWidth = false,
-  icone,
-  externo = false,
-  onClick,
-  tamanho = 'md',
-  ariaLabel,
+  fullWidth,
+  ...link
 }: ButtonLinkProps) {
-  const className = classesBotao(variant, fullWidth, tamanho);
-
-  if (externo || /^(https?:|tel:|mailto:)/.test(to)) {
-    const novaAba = /^https?:/.test(to);
-    return (
-      <a
-        href={to}
-        className={className}
-        onClick={onClick}
-        aria-label={ariaLabel}
-        target={novaAba ? '_blank' : undefined}
-        rel={novaAba ? 'noopener noreferrer' : undefined}
-      >
-        {icone}
-        <span>{children}</span>
-        {novaAba && <span className="sr-only"> (abre em nova aba)</span>}
-      </a>
-    );
-  }
-
-  return (
-    <Link
-      to={to}
-      className={className}
-      onClick={onClick}
-      aria-label={ariaLabel}
-    >
-      {icone}
-      <span>{children}</span>
-    </Link>
-  );
+  const classes = [styles[variant], fullWidth && styles.fullWidth]
+    .filter(Boolean)
+    .join(' ');
+  return <a {...link} className={classes} />;
 }

@@ -10,6 +10,7 @@
 
 /* Link de acessibilidade visível assim que recebe foco via teclado (Tab) */
 .skipLink {
+  min-height: var(--size-touch-min);
   position: fixed;
   top: var(--space-2);
   left: var(--space-2);
@@ -65,7 +66,7 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--size-touch-min);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2);
   border-radius: var(--radius-md);
   border: var(--border-width-medium) solid var(--color-border-interactive);
   background-color: var(--color-surface);
@@ -111,7 +112,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--size-touch-min);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2);
   border-radius: var(--radius-md);
   color: var(--color-text-primary);
   font-size: var(--font-size-body);
@@ -134,7 +135,7 @@
   gap: var(--space-3);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 76rem) {
   .container {
     flex-direction: row;
     align-items: center;
@@ -168,4 +169,80 @@
     align-items: center;
     gap: var(--space-3);
   }
+}
+
+.barra {
+  background: var(--color-surface-brand-dark);
+  color: var(--color-on-brand-dark);
+  font-size: var(--font-size-body-sm);
+}
+.barra > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: var(--container-max-width);
+  margin: auto;
+  padding: var(--space-1) var(--space-4) 0;
+}
+@media (min-width: 76rem) {
+  .barra > div {
+    padding-inline: var(--space-6);
+  }
+}
+.barra [role='status'] {
+  flex-shrink: 0;
+}
+.navLink[aria-current] {
+  color: var(--color-primary-text);
+  background: var(--color-azul-50);
+  text-decoration: underline;
+}
+.header:has(.navOpen) {
+  max-height: var(--header-max-height);
+  overflow: auto;
+}
+@media (max-width: 76rem) {
+  .navOpen {
+    max-height: var(--header-mobile-max-height);
+    overflow: auto;
+    padding: var(--space-2);
+  }
+}
+@media (max-width: 32rem) {
+  .barra > div {
+    font-size: var(--font-size-label-sm);
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+  }
+  .menuToggle {
+    flex-shrink: 0;
+  }
+  .topRow {
+    gap: var(--space-1);
+  }
+}
+:global(
+    html:is(
+      [data-font-scale='125'],
+      [data-font-scale='137.5'],
+      [data-font-scale='150'],
+      [data-font-scale='175'],
+      [data-font-scale='200']
+    )
+  )
+  .header {
+  position: relative;
+}
+
+.navLink[aria-current]:hover {
+  color: var(--color-primary-active);
+  background-color: var(--color-azul-100);
+}
+
+.brand:hover {
+  box-shadow: 0 0 0 var(--border-width-medium) var(--color-primary-text);
+}
+
+.skipLink:focus:hover {
+  background-color: var(--color-primary-hover);
 }

@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { ButtonLink } from '../../components/Button/ButtonLink';
@@ -7,6 +6,7 @@ import { Icon } from '../../components/Icon/Icon';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { useConsulta } from '../../hooks/useConsulta';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { navegar, useParametrosBusca } from '../../routes/navegacao';
 import {
   redefinirSenha,
   validarTokenRedefinicao,
@@ -22,9 +22,8 @@ import { NovaSenhaCampos } from './components/NovaSenhaCampos';
  */
 export function RedefinirSenhaPage() {
   useTituloPagina('Criar nova senha');
-  const [params] = useSearchParams();
+  const [params] = useParametrosBusca();
   const token = params.get('token') ?? '';
-  const navigate = useNavigate();
   const validacao = useConsulta(`token-${token}`, () =>
     validarTokenRedefinicao(token),
   );
@@ -50,7 +49,7 @@ export function RedefinirSenhaPage() {
           O link de redefinição expirou ou já foi usado. Peça um novo para
           continuar.
         </Alert>
-        <ButtonLink to="/painel/recuperar-senha" fullWidth>
+        <ButtonLink href="/painel/recuperar-senha" fullWidth>
           Pedir um novo link
         </ButtonLink>
       </div>
@@ -76,7 +75,7 @@ export function RedefinirSenhaPage() {
     setEnviando(true);
     try {
       await redefinirSenha(token, novaSenha);
-      navigate('/painel/entrar?motivo=senha-alterada', { replace: true });
+      navegar('/painel/entrar?motivo=senha-alterada', { substituir: true });
     } catch (erro) {
       setErroEnvio(
         mensagemDoErro(erro, 'Não foi possível salvar. Tente de novo.'),
@@ -124,9 +123,9 @@ export function RedefinirSenhaPage() {
         >
           Salvar nova senha
         </Button>
-        <Link to="/painel/entrar" className={styles.inlineLink}>
+        <a href="/painel/entrar" className={styles.inlineLink}>
           Cancelar
-        </Link>
+        </a>
       </div>
     </form>
   );

@@ -21,7 +21,7 @@ export function EmConstrucaoPage({ titulo, tela }: EmConstrucaoPageProps) {
         titulo="Esta área está em construção"
         descricao={`A tela ${tela} da especificação ainda será desenvolvida. A rota e a permissão de acesso já estão prontas.`}
         acao={
-          <ButtonLink to="/painel" variant="outline">
+          <ButtonLink href="/painel" variant="outline">
             Voltar ao início do painel
           </ButtonLink>
         }
