@@ -1,37 +1,26 @@
-import type { MetodoAcesso } from '../../types';
-import { Button } from '../Button/Button';
+import { ButtonLink } from '../Button/ButtonLink';
 import styles from './SchedulingSteps.module.css';
-
-export interface SchedulingStepsProps {
-  onAbrirAcesso: (metodo?: MetodoAcesso) => void;
-}
-
 const passosAgendamento = [
   {
     numero: '1',
-    titulo: 'Veja os postos sem cadastro',
+    titulo: 'Consulte a agenda',
     descricao:
-      'Confira a campanha do mês e procure o posto de saúde (UBS) mais perto de você sem precisar criar conta.',
+      'Escolha uma data, unidade, especialidade ou modalidade. Você pode combinar os filtros sem criar uma conta.',
   },
   {
     numero: '2',
-    titulo: 'Entre com e-mail ou Gov.br',
+    titulo: 'Confira os detalhes',
     descricao:
-      'Para marcar consulta pelo site, você precisa entrar ou criar uma conta usando seu e-mail ou sua conta Gov.br.',
+      'Verifique o local, o público atendido, os documentos e a situação das vagas.',
   },
   {
     numero: '3',
-    titulo: 'Escolha o dia e o horário',
+    titulo: 'Use o canal oficial',
     descricao:
-      'Escolha o atendimento disponível no seu posto e confira os detalhes da sua consulta.',
+      'Siga as instruções do serviço. A consulta ao portal não reserva uma vaga.',
   },
 ];
-
-/**
- * Seção explicativa em 3 passos simples sobre como marcar consulta pelo site
- * e a opção de atendimento presencial direto no posto de saúde (UBS).
- */
-export function SchedulingSteps({ onAbrirAcesso }: SchedulingStepsProps) {
+export function SchedulingSteps() {
   return (
     <section
       id="agendamento"
@@ -42,11 +31,10 @@ export function SchedulingSteps({ onAbrirAcesso }: SchedulingStepsProps) {
         <div className={styles.header}>
           <p className={styles.overline}>Passo a passo</p>
           <h2 id="titulo-como-agendar" className={styles.title}>
-            Como marcar sua consulta
+            Como solicitar atendimento
           </h2>
           <p className={styles.subtitle}>
-            Um caminho simples para ver os postos de saúde e marcar seu
-            atendimento em Tacaratu.
+            Veja o que fazer antes de se deslocar até a unidade.
           </p>
         </div>
 
@@ -61,28 +49,23 @@ export function SchedulingSteps({ onAbrirAcesso }: SchedulingStepsProps) {
             </li>
           ))}
         </ol>
-
         <div className={styles.callout}>
           <div className={styles.calloutText}>
             <h3 className={styles.calloutTitle}>
-              Para marcar consulta pelo site, use seu e-mail ou conta Gov.br.
+              Posso marcar consulta pelo site com e-mail ou conta Gov.br?
             </h3>
             <p className={styles.calloutDescription}>
-              Ver os postos de saúde e as informações da campanha é sempre
-              livre. A conta serve apenas para confirmar quem vai ser atendido.
+              A marcação por e-mail ou conta Gov.br ainda não está disponível.
+              Consulte a agenda sem entrar e veja como solicitar o atendimento.
             </p>
           </div>
-
           <div className={styles.calloutActions}>
-            <Button variant="primary" onClick={() => onAbrirAcesso('email')}>
-              Entrar ou criar conta com e-mail
-            </Button>
-            <Button variant="secondary" onClick={() => onAbrirAcesso('govbr')}>
-              Entrar com conta Gov.br
-            </Button>
+            <ButtonLink href="/agenda">Ver horários e orientações</ButtonLink>
+            <ButtonLink variant="secondary" href="#unidades">
+              Encontrar uma unidade
+            </ButtonLink>
           </div>
         </div>
-
         <p className={styles.inPersonNote}>
           <strong>Prefere marcar pessoalmente?</strong> Se tiver dificuldade com
           o site ou estiver sem internet, vá direto ao posto de saúde (UBS) da

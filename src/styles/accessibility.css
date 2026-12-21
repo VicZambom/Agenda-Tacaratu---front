@@ -455,3 +455,19 @@ html[data-contrast='alto-escuro'][data-color-mode='cinza'] {
   --color-info: #f5f5f5;
   --color-focus: #ffffff;
 }
+
+html[data-font-scale='150'] {
+  font-size: 150%;
+}
+
+html[data-font-scale='175'] {
+  font-size: 175%;
+}
+
+html[data-font-scale='200'] {
+  font-size: 200%;
+}
+
+html[data-contrast='alto-escuro'] {
+  color-scheme: dark;
+}

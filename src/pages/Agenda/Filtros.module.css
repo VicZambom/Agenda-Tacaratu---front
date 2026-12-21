@@ -1,0 +1,141 @@
+.grupo {
+  composes: grupo from './Agenda.module.css';
+}
+.linha {
+  composes: linha from './Agenda.module.css';
+}
+.painel {
+  composes: painel from './Agenda.module.css';
+}
+.titulo {
+  composes: titulo from './Agenda.module.css';
+}
+.periodo,
+.segmentos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+.periodo,
+.segmentos {
+  flex-wrap: wrap;
+}
+.periodo {
+  justify-content: space-between;
+}
+.segmentos button {
+  flex: auto;
+}
+.chamada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-lg);
+  margin: var(--space-2) 0 var(--space-6);
+}
+.chamada a {
+  font-size: var(--font-size-body);
+}
+.campos {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--agenda-field-min)), 1fr)
+  );
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+.campos > div {
+  min-width: 0;
+}
+.campos label {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-1);
+}
+.campos :is(select, input) {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--size-touch-min);
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-interactive);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  color: var(--color-text-primary);
+}
+.campos input[aria-invalid='true'] {
+  border: var(--border-width-medium) solid var(--color-error);
+}
+.campos [role='alert'] {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  padding: var(--space-2);
+}
+p.resumo {
+  font-size: var(--font-size-body);
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+}
+.periodo {
+  margin-top: var(--space-6);
+}
+@media (max-width: 48rem) {
+  .segmentos {
+    width: 100%;
+  }
+  .campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.data {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  position: relative;
+}
+.campos .data .seletorNativo {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  width: var(--size-touch-min);
+  min-height: var(--size-touch-min);
+  padding: 0;
+  border: 0;
+}
+.data button {
+  min-width: var(--size-touch-min);
+  padding: var(--space-2);
+}
+p.ajuda {
+  max-width: var(--measure-text-wide);
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+}
+.campos > div {
+  display: flex;
+  flex-direction: column;
+}
+.campos select,
+.campos .data {
+  margin-top: auto;
+}
+.campos
+  :is(input, select):not([aria-invalid='true']):not(.seletorNativo):hover {
+  border-color: var(--color-primary-text);
+  background-color: var(--color-azul-50);
+}
+.campos input[aria-invalid='true']:hover {
+  background: var(--color-error-bg);
+}

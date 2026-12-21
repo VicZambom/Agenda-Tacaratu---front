@@ -1,0 +1,12 @@
+.primary {
+  composes: button primary from './Button.module.css';
+}
+.secondary {
+  composes: button secondary from './Button.module.css';
+}
+.outline {
+  composes: button outline from './Button.module.css';
+}
+.fullWidth {
+  composes: fullWidth from './Button.module.css';
+}

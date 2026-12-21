@@ -1,33 +1,14 @@
-/* Estilos do modal de acesso usando exclusivamente tokens de src/styles/tokens.css */
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-4);
-  background-color: var(--color-overlay);
+.dialog::backdrop {
+  background: var(--color-overlay);
 }
-
-.backdropButton {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  cursor: default;
+.dialog {
+  color: var(--color-text-primary);
 }
-
 .dialog {
   position: relative;
   width: 100%;
   max-width: var(--modal-max-width);
-  max-height: 90vh;
+  max-height: var(--dialog-max-height);
   overflow-y: auto;
   padding: var(--space-6);
   border-radius: var(--radius-xl);
@@ -93,51 +74,11 @@
   height: var(--icon-size-md);
 }
 
-.selectedUnitBanner {
-  margin-bottom: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background-color: var(--color-azul-50);
-  border-left: var(--border-width-accent) solid var(--color-primary);
-  color: var(--color-azul-900);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
-}
-
 .description {
   margin-bottom: var(--space-4);
   color: var(--color-text-secondary);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
-}
-
-.optionList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
-.selectionFeedback {
-  margin-bottom: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background-color: var(--color-info-bg);
-  color: var(--color-info);
-  font-size: var(--font-size-body-sm);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-body-sm);
-}
-
-.previewNotice {
-  margin-bottom: var(--space-6);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background-color: var(--color-warning-bg);
-  border-left: var(--border-width-accent) solid var(--color-accent);
-  color: var(--color-warning);
-  font-size: var(--font-size-body-sm);
-  line-height: var(--line-height-body-sm);
 }
 
 .footer {
