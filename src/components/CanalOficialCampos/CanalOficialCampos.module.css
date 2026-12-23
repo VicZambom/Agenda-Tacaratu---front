@@ -1,0 +1,21 @@
+.campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.validado {
+  align-self: start;
+}
+
+@media (min-width: 48rem) {
+  .campos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .validado {
+    grid-column: 1 / -1;
+  }
+}

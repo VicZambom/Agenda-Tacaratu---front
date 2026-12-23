@@ -3,7 +3,7 @@
 .footer {
   background-color: var(--color-bg-warm);
   border-top: var(--border-width-thin) solid var(--color-divider);
-  padding: var(--space-8) 0 var(--content-safe-bottom);
+  padding: var(--space-12) 0 var(--content-safe-bottom);
 }
 
 .container {
@@ -13,16 +13,17 @@
   padding: 0 var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
 }
 
-.topBlock {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+/* Colunas: 1 no celular, 2 no tablet, 4 no computador */
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
 }
 
-.brandBlock {
+.marca {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -31,34 +32,106 @@
 
 .description {
   max-width: var(--measure-text);
-  margin-bottom: 0;
+  margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-body-sm);
   line-height: var(--line-height-body-sm);
 }
 
-.linkList {
+.coluna {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
 }
 
-.link {
+.titulo {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-overline);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-overline);
+  line-height: var(--line-height-overline);
+  text-transform: uppercase;
+}
+
+/* Lista vertical: um item por linha, todos com a mesma altura mínima */
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.texto {
   display: inline-flex;
   align-items: center;
   min-height: var(--size-touch-min);
-  color: var(--color-primary-text);
   font-size: var(--font-size-body-sm);
-  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-body-sm);
+  overflow-wrap: normal;
+}
+
+.link {
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-bold);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .link:hover {
   color: var(--color-primary-active);
+}
+
+.texto {
+  color: var(--color-text-secondary);
+}
+
+/* Contato da Secretaria (configurável no painel — RF-075 / RF-084) */
+.endereco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-style: normal;
+}
+
+.orgaoNome {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body-sm);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-min);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.item .link {
+  overflow-wrap: anywhere;
+}
+
+.icone {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.notice {
+  max-width: var(--measure-text-wide);
+  margin: 0;
+  border-top: var(--border-width-thin) solid var(--color-border-subtle);
+  padding-top: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
 }
 
 @media (min-width: 48rem) {
@@ -66,19 +139,15 @@
     padding: 0 var(--space-6);
   }
 
-  .topBlock {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
+  .colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.notice {
-  max-width: var(--measure-text-wide);
-  margin: 0;
-  border-top: var(--border-width-thin) solid var(--color-border-subtle);
-  padding-top: var(--space-4);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
+@media (min-width: 64rem) {
+  .colunas {
+    grid-template-columns:
+      minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr)
+      minmax(0, 1.2fr);
+  }
 }

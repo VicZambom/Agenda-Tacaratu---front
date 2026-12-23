@@ -1,4 +1,4 @@
-import { unidades } from '../dev/unidades';
+import { lerDiretorioSalvo } from './diretorioService';
 import { simularLatencia } from './mock/latencia';
 
 /** Dados mínimos da unidade usados na gestão de usuários (lotação). */
@@ -9,10 +9,10 @@ export interface UnidadeResumo {
 
 /**
  * Unidades de saúde para o campo "Unidade de lotação" (T-21).
- * Usa a mesma lista de exemplo da Agenda pública (src/dev/unidades.ts).
+ * Usa o diretório de unidades (T-20): unidade cadastrada lá aparece aqui.
  * Integração futura: GET /unidades.
  */
 export async function listarUnidades(): Promise<UnidadeResumo[]> {
   await simularLatencia(200);
-  return unidades.map(({ id, nome }) => ({ id, nome }));
+  return lerDiretorioSalvo().map(({ id, nome }) => ({ id, nome }));
 }

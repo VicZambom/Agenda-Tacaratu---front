@@ -1,0 +1,356 @@
+/* T-08 — Diretório público de unidades */
+
+.diretorio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: auto;
+  padding: var(--space-3) var(--agenda-gutter) var(--space-12);
+  color: var(--color-text-primary);
+}
+
+.diretorio :where(h1, h2, h3, h4, p, ul, dl, dd, address) {
+  margin: 0;
+}
+
+.diretorio :where(h1, h2, h3, h4) {
+  color: var(--color-heading);
+  overflow-wrap: normal;
+}
+
+.diretorio h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-h1);
+}
+
+.diretorio :where(a:not([class])) {
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.trilha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+}
+
+.trilha a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-min);
+}
+
+.separador {
+  width: var(--icon-size-sm);
+  transform: rotate(-90deg);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sobretitulo {
+  color: var(--color-secondary);
+  font-size: var(--font-size-overline);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-overline);
+  line-height: var(--line-height-overline);
+  text-transform: uppercase;
+}
+
+.introducao {
+  max-width: var(--measure-text);
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.pdf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: var(--auth-card-max-width);
+}
+
+.dica {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.estado,
+.vazio {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: var(--border-width-thin) dashed var(--color-border-interactive);
+  background-color: var(--color-surface);
+}
+
+.vazio h2 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+
+/* Busca (RF-036) */
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.limpar {
+  display: flex;
+}
+
+.contagem {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Diretório visual por localidade (RF-037) */
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.grupoTitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width-medium) solid var(--color-divider);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+}
+
+.unidades {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--grid-card-wide-min)), 1fr)
+  );
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.unidades > li {
+  min-width: 0;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.nome {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+
+/* Avisos em vigor (RF-039): ícone + título + texto, borda grossa à esquerda */
+.avisos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border-left: var(--border-width-accent) solid var(--color-warning);
+  background-color: var(--color-warning-bg);
+}
+
+.aviso p {
+  margin-top: var(--space-1);
+}
+
+/* Dados em duas colunas quando o card é largo; uma no celular */
+.dados {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--agenda-field-min)), 1fr)
+  );
+  gap: var(--space-4);
+}
+
+.dados dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body-sm);
+}
+
+.dados dd {
+  overflow-wrap: break-word;
+}
+
+.dados dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-min);
+}
+
+.servicos,
+.canais {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-6);
+}
+
+.canais {
+  padding-left: 0;
+  list-style: none;
+}
+
+.canal {
+  display: flex;
+  flex-direction: column;
+}
+
+.canal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-min);
+}
+
+.validado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-success-text-accessible);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.rota {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-subtle);
+}
+
+.rota h4 {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.atualizacao {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+/* Contatos, ouvidoria e denúncia (RF-040) */
+.contatos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-warm);
+}
+
+.contatos > h2 {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+}
+
+.contatosGrade {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--grid-card-min)), 1fr)
+  );
+  gap: var(--space-4);
+}
+
+.contatoBloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.contatoBloco h3 {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+}
+
+.contatoBloco address {
+  font-style: normal;
+  line-height: var(--line-height-body);
+}
+
+@media (min-width: 48rem) {
+  .filtros {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto;
+  }
+}
+
+/* Versão para salvar em PDF ou imprimir (RF-041) */
+@media print {
+  .diretorio {
+    padding: 0;
+  }
+
+  .semImpressao {
+    display: none !important;
+  }
+
+  .unidades {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao,
+  .contatoBloco {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
