@@ -18,3 +18,21 @@ export type {
   StatusAgendamento,
   UnidadeSaude,
 } from './saude';
+export type {
+  CodigoErroAuth,
+  MotivoSaida,
+  ResultadoLogin,
+  Sessao,
+  UsuarioSessao,
+} from './auth';
+export type {
+  AcaoPermissao,
+  DadosUsuario,
+  FiltrosUsuarios,
+  ModuloSistema,
+  Paginado,
+  PerfilUsuario,
+  PermissoesUsuario,
+  SituacaoAcesso,
+  Usuario,
+} from './usuarios';

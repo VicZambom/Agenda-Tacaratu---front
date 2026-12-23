@@ -151,3 +151,38 @@ Depois disso, abra o repositório no GitHub e clique em **Compare & pull request
 - **Alteração não aparece no navegador:** confira se você salvou o arquivo (`Ctrl+S`) e se o terminal do `npm run dev` não mostra nenhum erro.
 - **Erro de tipo no `npm run build`:** leia a linha e o arquivo indicados no erro; geralmente falta tipar uma prop, um nome foi digitado errado ou uma variável não está sendo usada.
 - **Conflito no Pull Request:** rode `git checkout main`, `git pull origin main`, volte para sua branch (`git checkout feat/sua-branch`) e rode `git merge main` para resolver os trechos marcados pelo Git antes de fazer novo commit e push.
+
+## 8. Painel da equipe: autenticação e gestão de usuários
+
+Telas do painel já montadas (dados de exemplo, sem API ainda):
+
+| Endereço                                             | Tela                                              | Requisitos         |
+| ---------------------------------------------------- | ------------------------------------------------- | ------------------ |
+| `/painel/entrar`                                     | T-13 Login com verificação em duas etapas         | RF-004, RNF-SEG-10 |
+| `/painel/recuperar-senha`, `/painel/redefinir-senha` | Recuperar e criar nova senha                      | RF-004             |
+| `/painel/usuarios`                                   | T-21 Lista de usuários                            | RF-003             |
+| `/painel/usuarios/novo`, `/painel/usuarios/<id>`     | Cadastro, perfil, permissões e segurança da conta | RF-003, RF-063     |
+| `/painel/usuarios/perfis`                            | Perfis e permissões padrão                        | RF-063             |
+
+**Contas de demonstração** (só em desenvolvimento). A senha de todas é `Tacaratu@2026!`:
+`editora@exemplo.gov.br`, `revisor@exemplo.gov.br`, `gestora@exemplo.gov.br` e
+`admin@exemplo.gov.br`. Gestor e administrador pedem um código: use `123456`.
+
+**Como o painel abre:** o `main.tsx` carrega o painel (`src/routes/PainelApp.tsx`)
+só quando o endereço começa com `/painel`. Dentro do painel, os links são `<a href>`
+comuns e `src/routes/navegacao.ts` troca de tela sem recarregar, usando só a
+History API do navegador (sem biblioteca de rotas).
+
+**Onde trocar pela API:** `src/services/*Service.ts`. As funções têm a mesma
+assinatura que a API vai ter. Os dados falsos ficam em `src/services/mock/`.
+
+**Dados de demonstração no navegador:** o `localStorage` guarda só dados não
+sensíveis (usuários, tentativas de login e sessões), na chave
+`agenda-tacaratu:mock-usuarios:v2`. Senhas e links de redefinição ficam apenas
+em memória: ao recarregar a página, os links expiram e toda conta com senha
+volta a aceitar a senha de demonstração.
+
+> A tela só mostra as regras de segurança: bloqueio após 5 tentativas,
+> sessão que expira em 15 minutos, senha forte e separação entre editar,
+> revisar e aprovar. **Quem garante essas regras é o servidor.** A sessão
+> real deve usar um cookie `HttpOnly` + `Secure` + `SameSite`.

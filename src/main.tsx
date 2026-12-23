@@ -6,10 +6,14 @@ import './styles/global.css';
 import './styles/accessibility.css';
 import App from './App.tsx';
 
-const props = import.meta.env.DEV ? (await import('./dev/agenda')).dados : {};
+// Painel da equipe (/painel/...): carregado à parte, só quando é acessado.
+const Painel = /^\/painel(?:\/|$)/.test(location.pathname)
+  ? (await import('./routes/PainelApp')).PainelApp
+  : null;
+
+const props =
+  import.meta.env.DEV && !Painel ? (await import('./dev/agenda')).dados : {};
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App {...props} />
-  </StrictMode>,
+  <StrictMode>{Painel ? <Painel /> : <App {...props} />}</StrictMode>,
 );
