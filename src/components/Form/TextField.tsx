@@ -7,7 +7,7 @@ export interface TextFieldProps {
   label: string;
   value: string;
   onChange: (valor: string) => void;
-  type?: 'text' | 'email' | 'password' | 'search' | 'date' | 'tel';
+  type?: 'text' | 'email' | 'password' | 'search' | 'date' | 'tel' | 'time';
   /** Instrução exibida ANTES do campo (RNF-ACC-06). */
   dica?: ReactNode;
   /** Mensagem de erro em linguagem simples; quando presente o campo fica inválido. */

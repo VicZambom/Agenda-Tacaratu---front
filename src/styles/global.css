@@ -107,15 +107,16 @@ button {
 }
 
 @media print {
-  html:has(#grade-impressao) {
+  html:has(:is(#grade-impressao, #diretorio-impressao)) {
     font-size: 100%;
     color-scheme: light;
   }
-  body:has(#grade-impressao) {
+  body:has(:is(#grade-impressao, #diretorio-impressao)) {
     padding: 0;
     background: var(--color-branco);
   }
-  body:has(#grade-impressao) :is(header, footer, [vw]) {
+  body:has(:is(#grade-impressao, #diretorio-impressao))
+    :is(header, footer, [vw]) {
     display: none !important;
   }
 }

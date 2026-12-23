@@ -317,4 +317,5 @@
   --skeleton-height: 0.75rem; /* [PLACEHOLDER] altura das linhas do carregamento */
   --code-input-max-width: 12rem; /* [PLACEHOLDER] campo do código de 6 dígitos */
   --table-min-width: 44rem; /* [PLACEHOLDER] largura mínima da matriz de permissões antes de rolar */
+  --grid-card-wide-min: 28rem; /* [PLACEHOLDER] cards com bastante conteúdo (diretório de unidades) */
 }

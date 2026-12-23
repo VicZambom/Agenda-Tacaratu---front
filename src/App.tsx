@@ -9,6 +9,9 @@ import {
   type CampanhaPublicada,
 } from './components/CampaignHero/campanha';
 import { Home } from './pages/Home/Home';
+import { Diretorio } from './pages/Diretorio/Diretorio';
+import type { LeituraDiretorio } from './types/diretorio';
+import type { ConfiguracaoInstitucional } from './types/institucional';
 
 import styles from './App.module.css';
 
@@ -21,17 +24,24 @@ interface AppProps {
   campanha?: CampanhaPublicada;
   children?: ReactNode;
   linkConta?: string;
+  /** Dados institucionais (RF-075 / RF-084); sem eles, usa os de implantação. */
+  institucional?: ConfiguracaoInstitucional;
+  /** Diretório público de unidades (T-08). */
+  diretorio?: LeituraDiretorio;
 }
 export function App({
   agenda = publica,
   campanha,
   children,
   linkConta,
+  institucional,
+  diretorio = { estado: 'indisponivel' },
 }: AppProps) {
   const controles = useAccessibility();
   const [acesso, setAcesso] = useState(false);
   const fechar = useCallback(() => setAcesso(false), []);
   const interna = /^\/agenda(?:\/[^/]+)?\/?$/.test(location.pathname);
+  const paginaDiretorio = /^\/unidades\/?$/.test(location.pathname);
   return (
     <div className={styles.page}>
       <Header
@@ -42,11 +52,17 @@ export function App({
         {children ??
           (interna ? (
             <Agenda {...agenda} />
+          ) : paginaDiretorio ? (
+            <Diretorio leitura={diretorio} institucional={institucional} />
           ) : (
-            <Home agenda={agenda} destaque={vigente(campanha)} />
+            <Home
+              agenda={agenda}
+              destaque={vigente(campanha)}
+              ordem={institucional?.ordemInicio}
+            />
           ))}
       </main>
-      <Footer />
+      <Footer institucional={institucional} />
       {acesso && <AuthPromptModal onFechar={fechar} linkConta={linkConta} />}
     </div>
   );
