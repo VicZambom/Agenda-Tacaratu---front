@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import styles from './Home.module.css';
 import { CampaignHero } from '../../components/CampaignHero/CampaignHero';
 import { SchedulingSteps } from '../../components/SchedulingSteps/SchedulingSteps';
@@ -14,6 +15,10 @@ interface HomeProps {
 }
 
 export function Home({ agenda, destaque }: HomeProps) {
+  useEffect(() => {
+    document.title = 'Início • Agenda Saúde Digital Tacaratu';
+  }, []);
+
   return (
     <div className={styles.home}>
       <CampaignHero destaque={destaque} />

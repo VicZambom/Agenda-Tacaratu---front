@@ -7,14 +7,21 @@
 .dialog {
   position: relative;
   width: 100%;
-  max-width: var(--modal-max-width);
+  max-width: min(
+    var(--modal-max-width),
+    calc(var(--viewport-width) - var(--space-4))
+  );
   max-height: var(--dialog-max-height);
   overflow-y: auto;
-  padding: var(--space-6);
+  padding: 0;
   border-radius: var(--radius-xl);
   background-color: var(--color-surface);
-  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border: var(--border-width-medium) solid var(--color-border-interactive);
   box-shadow: var(--shadow-lg);
+}
+
+.content {
+  padding: min(var(--space-6), var(--agenda-gutter));
 }
 
 .header {
@@ -83,5 +90,7 @@
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: var(--space-3);
 }

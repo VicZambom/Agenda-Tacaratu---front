@@ -45,6 +45,7 @@
 
 .topRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -178,11 +179,12 @@
 }
 .barra > div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-1) var(--space-3);
   max-width: var(--container-max-width);
   margin: auto;
-  padding: var(--space-1) var(--space-4) 0;
+  padding: var(--space-1) var(--space-4);
 }
 @media (min-width: 76rem) {
   .barra > div {

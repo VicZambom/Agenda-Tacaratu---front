@@ -6,6 +6,7 @@
   min-width: 0;
   align-self: flex-start;
   border-radius: var(--radius-full);
+  border: var(--border-width-thin) solid currentColor;
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-bold);
   padding: var(--space-2) var(--space-3);

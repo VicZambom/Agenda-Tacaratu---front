@@ -9,21 +9,23 @@
 
 .image {
   width: auto;
+  height: auto;
   max-width: 100%;
+  aspect-ratio: 202 / 56;
   object-fit: contain;
   object-position: left center;
 }
 
 .header .image {
-  height: var(--logo-height-header);
+  max-height: var(--logo-height-header);
 }
 
 .footer .image {
-  height: var(--logo-height-footer);
+  max-height: var(--logo-height-footer);
 }
 
 .compact .image {
-  height: var(--logo-height-compact);
+  max-height: var(--logo-height-compact);
 }
 
 /* Fundo claro fixo: sempre exibe a logo escura */

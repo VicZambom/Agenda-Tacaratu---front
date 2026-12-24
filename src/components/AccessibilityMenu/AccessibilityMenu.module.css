@@ -203,6 +203,20 @@
     color var(--transition-fast);
 }
 
+.optionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.optionCheckIcon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+}
+
 .optionLabel {
   font-size: var(--font-size-label-md);
   font-weight: var(--font-weight-bold);
@@ -262,9 +276,17 @@
   border-top: var(--border-width-thin) solid var(--color-divider);
 }
 
-/* Quebra elegante apenas em telas muito estreitas quando a fonte está no máximo */
+/* Quebra elegante em telas estreitas quando a fonte está ampliada */
 @media (max-width: 26rem) {
-  :global(html[data-font-scale='137.5']) .fontControls {
+  :global(
+      html:is(
+        [data-font-scale='137.5'],
+        [data-font-scale='150'],
+        [data-font-scale='175'],
+        [data-font-scale='200']
+      )
+    )
+    .fontControls {
     grid-template-columns: 1fr;
   }
 }

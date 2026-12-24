@@ -19,13 +19,15 @@
   transition: transform var(--transition-fast);
 }
 
-.skipLink:focus {
+.skipLink:focus,
+.skipLink:focus-visible {
   transform: translateY(0);
   color: var(--color-on-primary);
 }
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -59,14 +61,14 @@
   padding: var(--space-8) var(--space-4);
 }
 
-.main:focus {
+.main:focus:not(:focus-visible) {
   outline: none;
 }
 
 .card {
   width: 100%;
   max-width: var(--auth-card-max-width);
-  padding: var(--space-6);
+  padding: min(var(--space-6), var(--agenda-gutter));
   border-radius: var(--radius-xl);
   border: var(--border-width-thin) solid var(--color-border-subtle);
   background-color: var(--color-surface);

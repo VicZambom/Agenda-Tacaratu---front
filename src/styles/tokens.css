@@ -104,15 +104,21 @@
   ); /* 8,80:1 em areia-50 (AAA) */
 
   /*
-   * ALERTA WCAG 2.2 AA:
-   * --color-neutro-400 (#8A847C) tem 3,48:1 em areia-50 e 2,88:1 em areia-300.
-   * Use apenas em controles desabilitados (isentos na WCAG), nunca em texto ativo.
+   * ALERTA WCAG 2.1/2.2 AA:
+   * --color-neutro-400 (#8A847C) tem apenas 2,88:1 sobre --color-areia-300 (#E8E2D9),
+   * e --color-neutro-200 (#D6CFC9) tem 1,54:1 sobre #FFFFFF.
+   * Mantemos os tokens base intactos e ajustamos os placeholders de controles
+   * desabilitados (ex.: botão "Restaurar padrão") para legibilidade em baixa visão:
+   * - texto: #59544D sobre #E8E2D9 (5,83:1 — AA)
+   * - borda: #8A847C sobre #FFFFFF (3,70:1 — AA 1.4.11)
    */
-  --color-disabled-text: var(--color-neutro-400);
+  --color-disabled-text: #59544d; /* [PLACEHOLDER] 5,83:1 em areia-300 (antes: #8A847C / 2,88:1) */
   --color-disabled-bg: var(
     --color-areia-300
   ); /* [PLACEHOLDER] alinhado à amostra visual do PDF */
-  --color-disabled-border: var(--color-neutro-200); /* [PLACEHOLDER] */
+  --color-disabled-border: var(
+    --color-neutro-400
+  ); /* [PLACEHOLDER] 3,70:1 em branco (antes: #D6CFC9 / 1,54:1) */
 
   /* Ações primárias (Céu) */
   --color-primary: var(--color-blue-500); /* 4,55:1 com texto branco (AA) */
