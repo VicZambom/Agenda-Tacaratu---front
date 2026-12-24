@@ -73,6 +73,14 @@
   }
 }
 
+.contactTitle {
+  margin-bottom: var(--space-2);
+  color: var(--color-heading);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body);
+}
+
 .notice {
   max-width: var(--measure-text-wide);
   margin: 0;

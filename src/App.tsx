@@ -1,9 +1,8 @@
-import { useCallback, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
-import { AuthPromptModal } from './components/AuthPromptModal/AuthPromptModal';
 import { useAccessibility } from './hooks/useAccessibility';
-import { Agenda, type AgendaProps } from './pages/Agenda/Agenda';
+import type { AgendaProps } from './pages/Agenda/Agenda';
 import {
   vigente,
   type CampanhaPublicada,
@@ -11,6 +10,19 @@ import {
 import { Home } from './pages/Home/Home';
 
 import styles from './App.module.css';
+
+// Carregamento sob demanda da tela secundária e do modal para manter o início leve.
+const Agenda = lazy(() =>
+  import('./pages/Agenda/Agenda').then((modulo) => ({
+    default: modulo.Agenda,
+  })),
+);
+
+const AuthPromptModal = lazy(() =>
+  import('./components/AuthPromptModal/AuthPromptModal').then((modulo) => ({
+    default: modulo.AuthPromptModal,
+  })),
+);
 
 const publica: AgendaProps = {
   catalogo: { unidades: [], especialidades: [] },
@@ -41,13 +53,29 @@ export function App({
       <main id="conteudo-principal" tabIndex={-1} className={styles.main}>
         {children ??
           (interna ? (
-            <Agenda {...agenda} />
+            <Suspense
+              fallback={
+                <div
+                  className={styles.loading}
+                  role="status"
+                  aria-live="polite"
+                >
+                  Carregando a agenda de serviços…
+                </div>
+              }
+            >
+              <Agenda {...agenda} />
+            </Suspense>
           ) : (
             <Home agenda={agenda} destaque={vigente(campanha)} />
           ))}
       </main>
       <Footer />
-      {acesso && <AuthPromptModal onFechar={fechar} linkConta={linkConta} />}
+      {acesso && (
+        <Suspense fallback={null}>
+          <AuthPromptModal onFechar={fechar} linkConta={linkConta} />
+        </Suspense>
+      )}
     </div>
   );
 }

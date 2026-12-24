@@ -59,7 +59,7 @@ export function Resultados({
       <section aria-labelledby="resultados" className={styles.resultados}>
         <div className={styles.linha}>
           <h2 tabIndex={-1} id="resultados">
-            <span role="status">
+            <span role="status" aria-live="polite" aria-atomic="true">
               {todos.length === 1
                 ? '1 atendimento'
                 : `${todos.length} atendimentos`}
@@ -102,13 +102,13 @@ export function Resultados({
                   variant={d === c.data ? 'primary' : 'outline'}
                   key={d}
                   aria-pressed={d === c.data}
-                  aria-description={dataLonga(d)}
                   onClick={() =>
                     alterar({ ...c, data: d, periodo: 'dia', pagina: 1 })
                   }
                 >
-                  <span>{dataLonga(d).slice(0, 3)}</span>
-                  <strong>{d.slice(-2)}</strong>
+                  <span aria-hidden="true">{dataLonga(d).slice(0, 3)}</span>
+                  <strong aria-hidden="true">{d.slice(-2)}</strong>
+                  <span className="sr-only">{dataLonga(d)}, </span>
                   <span>
                     {quantidade === 1 ? '1 horário' : `${quantidade} horários`}
                   </span>
@@ -121,8 +121,12 @@ export function Resultados({
           const grupo = visiveis.filter((i) => i.data === d);
           if (!grupo.length) return null;
           return (
-            <section key={d} className={calendario ? styles.dia : styles.lista}>
-              <h3>
+            <section
+              key={d}
+              aria-labelledby={`dia-${d}`}
+              className={calendario ? styles.dia : styles.lista}
+            >
+              <h3 id={`dia-${d}`}>
                 <time dateTime={d}>{dataLonga(d)}</time>
               </h3>
               <ul>
@@ -212,8 +216,14 @@ export function Resultados({
         )}
       </section>
       {!!todos.length && (
-        <section id="grade-impressao" className={styles.impressao}>
-          <h1>Agenda de serviços • Tacaratu – PE</h1>
+        <section
+          id="grade-impressao"
+          aria-label="Versão para impressão"
+          className={styles.impressao}
+        >
+          <p className={styles.impressaoTitulo}>
+            Agenda de serviços • Tacaratu – PE
+          </p>
           <p>Secretaria Municipal de Saúde • COMPET Superior</p>
           <p>{resumo(c, cat) || 'Todos os atendimentos'}</p>
           <p>

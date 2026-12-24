@@ -67,7 +67,9 @@ export function Header({
           <span>
             Tacaratu – PE • Secretaria Municipal de Saúde • COMPET Superior
           </span>
-          <span role="status">{online ? 'Conectado' : 'Sem conexão'}</span>
+          <span role="status" aria-live="polite">
+            {online ? 'Conectado' : 'Sem conexão'}
+          </span>
         </div>
       </div>
       <div className={styles.container}>
@@ -116,7 +118,7 @@ export function Header({
                 </>
               )}
             </svg>
-            <span>Menu</span>
+            <span>{menuAberto ? 'Fechar' : 'Menu'}</span>
           </button>
         </div>
 

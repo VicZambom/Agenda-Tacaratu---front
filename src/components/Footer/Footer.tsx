@@ -51,7 +51,7 @@ export function Footer() {
           </nav>
         </div>
         <div id="contato" tabIndex={-1}>
-          <strong>Ajuda e contato</strong>
+          <h2 className={styles.contactTitle}>Ajuda e contato</h2>
           <ul className={styles.linkList}>
             <li>
               <a

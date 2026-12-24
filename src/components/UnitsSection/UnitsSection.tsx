@@ -61,7 +61,7 @@ export function UnitsSection({ unidades, leitura }: UnitsSectionProps) {
         </div>
 
         {unidades.length === 0 ? (
-          <div className={styles.emptyState} role="status">
+          <div className={styles.emptyState} role="status" aria-live="polite">
             <p className={styles.emptyText}>
               {leitura.estado === 'carregando'
                 ? 'Carregando unidades…'
@@ -161,7 +161,12 @@ export function UnitsSection({ unidades, leitura }: UnitsSectionProps) {
                 ))}
               </div>
             </div>
-            <p className={styles.resultCount} role="status">
+            <p
+              className={styles.resultCount}
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               {unidadesFiltradas.length === 1
                 ? '1 unidade encontrada'
                 : unidadesFiltradas.length + ' unidades encontradas'}
@@ -230,9 +235,28 @@ export function UnitsSection({ unidades, leitura }: UnitsSectionProps) {
                                 : styles.availabilityUnavailable
                             }
                           >
-                            {disponiveis.has(u.id)
-                              ? 'Há horários com vagas'
-                              : 'Nenhuma vaga publicada'}
+                            <svg
+                              className={styles.availabilityIcon}
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              {disponiveis.has(u.id) ? (
+                                <polyline points="8 12 11 15 16 9" />
+                              ) : (
+                                <line x1="8" y1="12" x2="16" y2="12" />
+                              )}
+                            </svg>
+                            <span>
+                              {disponiveis.has(u.id)
+                                ? 'Há horários com vagas'
+                                : 'Nenhuma vaga publicada'}
+                            </span>
                           </p>
                         </div>
                       )}
