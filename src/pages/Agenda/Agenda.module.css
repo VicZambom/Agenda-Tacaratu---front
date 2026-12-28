@@ -97,6 +97,8 @@
 }
 .agenda .alerta {
   padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border-inline-start: var(--border-width-accent) solid var(--color-warning);
   background: var(--color-warning-bg);
   color: var(--color-warning);
 }

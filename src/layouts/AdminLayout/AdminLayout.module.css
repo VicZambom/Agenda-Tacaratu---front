@@ -19,7 +19,8 @@
   transition: transform var(--transition-fast);
 }
 
-.skipLink:focus {
+.skipLink:focus,
+.skipLink:focus-visible {
   transform: translateY(0);
   color: var(--color-on-primary);
 }
@@ -31,6 +32,7 @@
   top: 0;
   z-index: var(--z-header);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -211,7 +213,7 @@
   padding: var(--space-6) var(--space-4) var(--space-16);
 }
 
-.main:focus {
+.main:focus:not(:focus-visible) {
   outline: none;
 }
 

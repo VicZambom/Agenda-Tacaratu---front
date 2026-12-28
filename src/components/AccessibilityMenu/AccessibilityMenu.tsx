@@ -106,6 +106,17 @@ export function AccessibilityMenu({ controles }: AccessibilityMenuProps) {
         !containerRef.current.contains(evento.target as Node)
       ) {
         setAberto(false);
+        const alvo = evento.target;
+        const interativo =
+          alvo instanceof Element &&
+          Boolean(
+            alvo.closest(
+              'a, button, input, select, textarea, summary, [tabindex]',
+            ),
+          );
+        if (!interativo) {
+          botaoToggleRef.current?.focus();
+        }
       }
     };
 
@@ -258,7 +269,23 @@ export function AccessibilityMenu({ controles }: AccessibilityMenuProps) {
                     className={`${styles.optionButton} ${ativo ? styles.optionButtonActive : ''}`.trim()}
                     onClick={() => setContraste(opcao.id)}
                   >
-                    <span className={styles.optionLabel}>{opcao.rotulo}</span>
+                    <span className={styles.optionHeader}>
+                      <span className={styles.optionLabel}>{opcao.rotulo}</span>
+                      {ativo && (
+                        <svg
+                          className={styles.optionCheckIcon}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      )}
+                    </span>
                     <span
                       className={`${styles.optionDetail} ${ativo ? styles.optionDetailActive : ''}`.trim()}
                     >
@@ -290,7 +317,23 @@ export function AccessibilityMenu({ controles }: AccessibilityMenuProps) {
                     className={`${styles.optionButton} ${ativo ? styles.optionButtonActive : ''}`.trim()}
                     onClick={() => setDaltonismo(opcao.id)}
                   >
-                    <span className={styles.optionLabel}>{opcao.rotulo}</span>
+                    <span className={styles.optionHeader}>
+                      <span className={styles.optionLabel}>{opcao.rotulo}</span>
+                      {ativo && (
+                        <svg
+                          className={styles.optionCheckIcon}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      )}
+                    </span>
                     <span
                       className={`${styles.optionDetail} ${ativo ? styles.optionDetailActive : ''}`.trim()}
                     >

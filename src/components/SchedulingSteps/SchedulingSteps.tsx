@@ -24,6 +24,7 @@ export function SchedulingSteps() {
   return (
     <section
       id="agendamento"
+      tabIndex={-1}
       className={styles.section}
       aria-labelledby="titulo-como-agendar"
     >

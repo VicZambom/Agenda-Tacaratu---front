@@ -67,26 +67,33 @@ export function Modal({
         evento.preventDefault();
         onFechar();
       }}
+      onClick={(evento) => {
+        if (!semBotaoFechar && evento.target === evento.currentTarget) {
+          onFechar();
+        }
+      }}
     >
-      <div className={styles.header}>
-        <h2 id={idTitulo} className={styles.title}>
-          {titulo}
-        </h2>
-        {!semBotaoFechar && (
-          <button
-            type="button"
-            className={styles.closeButton}
-            aria-label="Fechar"
-            onClick={onFechar}
-          >
-            <Icon nome="fechar" />
-          </button>
-        )}
+      <div className={styles.content}>
+        <div className={styles.header}>
+          <h2 id={idTitulo} className={styles.title}>
+            {titulo}
+          </h2>
+          {!semBotaoFechar && (
+            <button
+              type="button"
+              className={styles.closeButton}
+              aria-label="Fechar"
+              onClick={onFechar}
+            >
+              <Icon nome="fechar" />
+            </button>
+          )}
+        </div>
+        <div id={idDescricao} className={styles.body}>
+          {children}
+        </div>
+        {acoes && <div className={styles.footer}>{acoes}</div>}
       </div>
-      <div id={idDescricao} className={styles.body}>
-        {children}
-      </div>
-      {acoes && <div className={styles.footer}>{acoes}</div>}
     </dialog>
   );
 }

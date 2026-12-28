@@ -1,19 +1,36 @@
-import { useCallback, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
-import { AuthPromptModal } from './components/AuthPromptModal/AuthPromptModal';
 import { useAccessibility } from './hooks/useAccessibility';
-import { Agenda, type AgendaProps } from './pages/Agenda/Agenda';
+import type { AgendaProps } from './pages/Agenda/Agenda';
 import {
   vigente,
   type CampanhaPublicada,
 } from './components/CampaignHero/campanha';
 import { Home } from './pages/Home/Home';
-import { Diretorio } from './pages/Diretorio/Diretorio';
 import type { LeituraDiretorio } from './types/diretorio';
 import type { ConfiguracaoInstitucional } from './types/institucional';
 
 import styles from './App.module.css';
+
+// Carregamento sob demanda das telas secundárias e do modal para manter o início leve.
+const Agenda = lazy(() =>
+  import('./pages/Agenda/Agenda').then((modulo) => ({
+    default: modulo.Agenda,
+  })),
+);
+
+const Diretorio = lazy(() =>
+  import('./pages/Diretorio/Diretorio').then((modulo) => ({
+    default: modulo.Diretorio,
+  })),
+);
+
+const AuthPromptModal = lazy(() =>
+  import('./components/AuthPromptModal/AuthPromptModal').then((modulo) => ({
+    default: modulo.AuthPromptModal,
+  })),
+);
 
 const publica: AgendaProps = {
   catalogo: { unidades: [], especialidades: [] },
@@ -51,9 +68,33 @@ export function App({
       <main id="conteudo-principal" tabIndex={-1} className={styles.main}>
         {children ??
           (interna ? (
-            <Agenda {...agenda} />
+            <Suspense
+              fallback={
+                <div
+                  className={styles.loading}
+                  role="status"
+                  aria-live="polite"
+                >
+                  Carregando a agenda de serviços…
+                </div>
+              }
+            >
+              <Agenda {...agenda} />
+            </Suspense>
           ) : paginaDiretorio ? (
-            <Diretorio leitura={diretorio} institucional={institucional} />
+            <Suspense
+              fallback={
+                <div
+                  className={styles.loading}
+                  role="status"
+                  aria-live="polite"
+                >
+                  Carregando o diretório de unidades…
+                </div>
+              }
+            >
+              <Diretorio leitura={diretorio} institucional={institucional} />
+            </Suspense>
           ) : (
             <Home
               agenda={agenda}
@@ -63,7 +104,11 @@ export function App({
           ))}
       </main>
       <Footer institucional={institucional} />
-      {acesso && <AuthPromptModal onFechar={fechar} linkConta={linkConta} />}
+      {acesso && (
+        <Suspense fallback={null}>
+          <AuthPromptModal onFechar={fechar} linkConta={linkConta} />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useEffect, type ReactNode } from 'react';
 import styles from './Home.module.css';
 import { CampaignHero } from '../../components/CampaignHero/CampaignHero';
 import { SchedulingSteps } from '../../components/SchedulingSteps/SchedulingSteps';
@@ -23,6 +23,10 @@ export function Home({
   destaque,
   ordem = INSTITUCIONAL_PADRAO.ordemInicio,
 }: HomeProps) {
+  useEffect(() => {
+    document.title = 'Início • Agenda Saúde Digital Tacaratu';
+  }, []);
+
   const secoes: Record<SecaoInicio, ReactNode> = {
     campanha: <CampaignHero destaque={destaque} />,
     unidades: (

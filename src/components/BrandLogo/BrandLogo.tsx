@@ -47,6 +47,7 @@ export function BrandLogo({
         alt={alt}
         width={202}
         height={56}
+        decoding="async"
         draggable={false}
         className={`${styles.image} ${styles.logoDark}`}
       />
@@ -55,6 +56,7 @@ export function BrandLogo({
         alt={alt}
         width={202}
         height={56}
+        decoding="async"
         draggable={false}
         className={`${styles.image} ${styles.logoLight}`}
       />

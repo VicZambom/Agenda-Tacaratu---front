@@ -180,7 +180,7 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  padding: var(--space-6);
+  padding: min(var(--space-6), var(--agenda-gutter));
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-canvas);
   border: var(--border-width-thin) solid var(--color-border-subtle);
@@ -254,6 +254,12 @@
 .availabilityUnavailable {
   color: var(--color-text-secondary);
   font-weight: var(--font-weight-regular);
+}
+
+.availabilityIcon {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  flex-shrink: 0;
 }
 
 @media (min-width: 48rem) {

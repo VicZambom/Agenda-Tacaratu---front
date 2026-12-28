@@ -1,13 +1,20 @@
 .dialog {
-  width: calc(100% - var(--space-8));
-  max-width: var(--modal-max-width);
-  max-height: 90vh;
-  padding: var(--space-6);
+  width: calc(100% - var(--space-4));
+  max-width: min(
+    var(--modal-max-width),
+    calc(var(--viewport-width) - var(--space-4))
+  );
+  max-height: var(--dialog-max-height);
+  padding: 0;
   border-radius: var(--radius-xl);
-  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border: var(--border-width-medium) solid var(--color-border-interactive);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   box-shadow: var(--shadow-lg);
+}
+
+.content {
+  padding: min(var(--space-6), var(--agenda-gutter));
 }
 
 .dialog::backdrop {

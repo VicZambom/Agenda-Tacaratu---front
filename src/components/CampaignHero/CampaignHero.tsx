@@ -29,6 +29,7 @@ export function CampaignHero({ destaque }: CampaignHeroProps) {
   return (
     <section
       id="campanha"
+      tabIndex={-1}
       className={styles.section}
       aria-labelledby="titulo-campanha"
     >

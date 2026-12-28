@@ -77,6 +77,9 @@
   border: var(--border-width-medium) solid var(--color-error);
 }
 .campos [role='alert'] {
+  margin-top: var(--space-1);
+  border-radius: var(--radius-sm);
+  border-inline-start: var(--border-width-accent) solid var(--color-error);
   background: var(--color-error-bg);
   color: var(--color-error);
   padding: var(--space-2);
