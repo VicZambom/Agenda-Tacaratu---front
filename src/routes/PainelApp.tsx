@@ -59,6 +59,21 @@ const UsuarioFormPage = lazy(() =>
     default: m.UsuarioFormPage,
   })),
 );
+const DiretorioPage = lazy(() =>
+  import('../pages/Painel/Diretorio/DiretorioPage').then((m) => ({
+    default: m.DiretorioPage,
+  })),
+);
+const UnidadeFormPage = lazy(() =>
+  import('../pages/Painel/Diretorio/UnidadeFormPage').then((m) => ({
+    default: m.UnidadeFormPage,
+  })),
+);
+const ConfiguracoesPage = lazy(() =>
+  import('../pages/Painel/Configuracoes/ConfiguracoesPage').then((m) => ({
+    default: m.ConfiguracoesPage,
+  })),
+);
 const PerfisPage = lazy(() =>
   import('../pages/Painel/Usuarios/PerfisPage').then((m) => ({
     default: m.PerfisPage,
@@ -81,11 +96,6 @@ const MODULOS_EM_CONSTRUCAO: Record<
   conteudos: { modulo: 'conteudos', titulo: 'Conteúdos', tela: 'T-15' },
   campanhas: { modulo: 'campanhas', titulo: 'Campanhas', tela: 'T-18' },
   agenda: { modulo: 'agenda', titulo: 'Gestão da agenda', tela: 'T-19' },
-  diretorio: {
-    modulo: 'diretorio',
-    titulo: 'Diretório de unidades',
-    tela: 'T-20',
-  },
   pedidos: {
     modulo: 'pedidos',
     titulo: 'Pedidos de agendamento',
@@ -102,11 +112,6 @@ const MODULOS_EM_CONSTRUCAO: Record<
     tela: 'T-14',
   },
   auditoria: { modulo: 'auditoria', titulo: 'Auditoria', tela: 'T-23' },
-  configuracoes: {
-    modulo: 'configuracoes',
-    titulo: 'Configurações',
-    tela: 'T-24',
-  },
 };
 
 interface PaginaPainel {
@@ -145,6 +150,35 @@ function paginaDoPainel(caminho: string): PaginaPainel {
       // key: ao trocar de usuário, o formulário começa do zero
       elemento: <UsuarioFormPage key={item} id={decodeURIComponent(item)} />,
       permissao: { modulo: 'usuarios' },
+    };
+  }
+
+  // T-20 — Gestão do diretório (RF-035 a RF-039 / RF-086)
+  if (secao === 'diretorio' && partes.length <= 2) {
+    if (!item) {
+      return {
+        elemento: <DiretorioPage />,
+        permissao: { modulo: 'diretorio' },
+      };
+    }
+    if (item === 'nova') {
+      return {
+        elemento: <UnidadeFormPage />,
+        permissao: { modulo: 'diretorio', acao: 'editar' },
+      };
+    }
+    return {
+      // key: ao trocar de unidade, o formulário começa do zero
+      elemento: <UnidadeFormPage key={item} id={decodeURIComponent(item)} />,
+      permissao: { modulo: 'diretorio' },
+    };
+  }
+
+  // T-24 — Configurações institucionais (RF-075 / RF-084)
+  if (secao === 'configuracoes' && !item) {
+    return {
+      elemento: <ConfiguracoesPage />,
+      permissao: { modulo: 'configuracoes' },
     };
   }
 

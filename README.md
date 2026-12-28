@@ -186,3 +186,27 @@ volta a aceitar a senha de demonstração.
 > sessão que expira em 15 minutos, senha forte e separação entre editar,
 > revisar e aprovar. **Quem garante essas regras é o servidor.** A sessão
 > real deve usar um cookie `HttpOnly` + `Secure` + `SameSite`.
+
+## 9. Diretório de unidades e configurações institucionais
+
+| Tela                              | Endereço                | Requisitos              |
+| --------------------------------- | ----------------------- | ----------------------- |
+| T-08 Diretório público            | `/unidades`             | RF-035 a RF-041, RF-086 |
+| T-20 Gestão do diretório (painel) | `/painel/diretorio`     | RF-035 a RF-039, RF-086 |
+| T-24 Configurações institucionais | `/painel/configuracoes` | RF-075, RF-084, RF-040  |
+
+- **Quem pode o quê:** editar unidades exige "Criar e editar" no Diretório
+  (perfil Editor); configurações exigem "Gerenciar" em Configurações
+  (Administrador). Os outros perfis só visualizam.
+- **Dados de implantação (RF-084):** ficam em `src/constants/institucional.ts`.
+  Telefone, e-mail e endereço com `(00)` / `exemplo.gov.br` são provisórios:
+  a Secretaria confirma os valores oficiais pela tela de Configurações.
+- **PDF para uso offline (RF-041):** o botão "Salvar em PDF ou imprimir" usa a
+  impressão do navegador ("Salvar como PDF"), sem biblioteca nova. A versão
+  impressa esconde menus e filtros.
+- **Mapa (RF-037):** não usamos serviço externo de mapas; cada unidade tem
+  ponto de referência e rota descritiva.
+- **Dados de demonstração:** `localStorage`, chaves
+  `agenda-tacaratu:mock-diretorio:v1` e `agenda-tacaratu:mock-configuracoes:v1`
+  (só informação pública). Em desenvolvimento, o site público lê o que foi
+  salvo no painel; recarregue a página para ver.

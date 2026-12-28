@@ -155,3 +155,39 @@
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-body);
 }
+
+/* Área de texto: mesma aparência do campo, com altura ajustável */
+.textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Caixa de seleção com rótulo ao lado (área de toque de 44px) */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-min);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.checkbox input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.checkbox input:disabled,
+.checkbox:has(input:disabled) {
+  cursor: not-allowed;
+}

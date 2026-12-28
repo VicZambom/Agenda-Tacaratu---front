@@ -1,4 +1,4 @@
-import type { ReactNode, ComponentPropsWithoutRef } from 'react';
+import type { ReactNode, ComponentPropsWithoutRef, Ref } from 'react';
 // O CSS Module isola as classes deste componente, evitando conflito de nomes entre telas.
 import styles from './Button.module.css';
 
@@ -31,6 +31,8 @@ export interface ButtonProps extends Pick<
   /** Texto lido pelo leitor de tela enquanto carrega. */
   textoCarregando?: string;
   tamanho?: 'md' | 'sm';
+  /** Permite levar o foco ao botão (ex.: depois de remover um item). */
+  ref?: Ref<HTMLButtonElement>;
 }
 
 /**

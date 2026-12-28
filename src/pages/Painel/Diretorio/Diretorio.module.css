@@ -1,0 +1,182 @@
+/* T-20 — Gestão do diretório de unidades */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--container-max-width);
+}
+
+.meta,
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+/* Lista de unidades */
+.busca {
+  max-width: var(--auth-card-max-width);
+}
+
+.contagem {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-bold);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+}
+
+.itemTexto {
+  display: flex;
+  flex: 1 1 var(--grid-card-min);
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.itemNome {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h4);
+  overflow-wrap: normal;
+}
+
+.itemLocal {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Formulário da unidade */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+  scroll-margin-top: var(--header-scroll-offset);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h3);
+}
+
+.cardHint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.duasColunas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* Itens repetidos (canais e avisos) */
+.itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subitem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  background-color: var(--color-surface-subtle);
+}
+
+.subitemTitulo {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body);
+}
+
+.subitemTitulo + * {
+  clear: both;
+}
+
+.vazio {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.cancelar {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-min);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 48rem) {
+  .duasColunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

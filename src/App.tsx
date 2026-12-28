@@ -8,13 +8,21 @@ import {
   type CampanhaPublicada,
 } from './components/CampaignHero/campanha';
 import { Home } from './pages/Home/Home';
+import type { LeituraDiretorio } from './types/diretorio';
+import type { ConfiguracaoInstitucional } from './types/institucional';
 
 import styles from './App.module.css';
 
-// Carregamento sob demanda da tela secundária e do modal para manter o início leve.
+// Carregamento sob demanda das telas secundárias e do modal para manter o início leve.
 const Agenda = lazy(() =>
   import('./pages/Agenda/Agenda').then((modulo) => ({
     default: modulo.Agenda,
+  })),
+);
+
+const Diretorio = lazy(() =>
+  import('./pages/Diretorio/Diretorio').then((modulo) => ({
+    default: modulo.Diretorio,
   })),
 );
 
@@ -33,17 +41,24 @@ interface AppProps {
   campanha?: CampanhaPublicada;
   children?: ReactNode;
   linkConta?: string;
+  /** Dados institucionais (RF-075 / RF-084); sem eles, usa os de implantação. */
+  institucional?: ConfiguracaoInstitucional;
+  /** Diretório público de unidades (T-08). */
+  diretorio?: LeituraDiretorio;
 }
 export function App({
   agenda = publica,
   campanha,
   children,
   linkConta,
+  institucional,
+  diretorio = { estado: 'indisponivel' },
 }: AppProps) {
   const controles = useAccessibility();
   const [acesso, setAcesso] = useState(false);
   const fechar = useCallback(() => setAcesso(false), []);
   const interna = /^\/agenda(?:\/[^/]+)?\/?$/.test(location.pathname);
+  const paginaDiretorio = /^\/unidades\/?$/.test(location.pathname);
   return (
     <div className={styles.page}>
       <Header
@@ -66,11 +81,29 @@ export function App({
             >
               <Agenda {...agenda} />
             </Suspense>
+          ) : paginaDiretorio ? (
+            <Suspense
+              fallback={
+                <div
+                  className={styles.loading}
+                  role="status"
+                  aria-live="polite"
+                >
+                  Carregando o diretório de unidades…
+                </div>
+              }
+            >
+              <Diretorio leitura={diretorio} institucional={institucional} />
+            </Suspense>
           ) : (
-            <Home agenda={agenda} destaque={vigente(campanha)} />
+            <Home
+              agenda={agenda}
+              destaque={vigente(campanha)}
+              ordem={institucional?.ordemInicio}
+            />
           ))}
       </main>
-      <Footer />
+      <Footer institucional={institucional} />
       {acesso && (
         <Suspense fallback={null}>
           <AuthPromptModal onFechar={fechar} linkConta={linkConta} />
