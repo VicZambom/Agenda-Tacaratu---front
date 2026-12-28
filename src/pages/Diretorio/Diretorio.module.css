@@ -17,7 +17,7 @@
 
 .diretorio :where(h1, h2, h3, h4) {
   color: var(--color-heading);
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
 }
 
 .diretorio h1 {
@@ -57,6 +57,12 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-4);
+}
+
+/* Permite que os textos quebrem em telas muito estreitas (zoom de 200%) */
+.topo > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sobretitulo {
@@ -249,10 +255,17 @@
   min-height: var(--size-touch-min);
 }
 
+/* Selo sobre fundo próprio: o token de texto foi calibrado para
+   --color-success-bg, inclusive nos modos de contraste e monocromático. */
 .validado {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-success-bg);
   color: var(--color-success-text-accessible);
   font-size: var(--font-size-body-sm);
   line-height: var(--line-height-body-sm);

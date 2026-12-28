@@ -26,6 +26,7 @@ import {
   valoresUnicos,
 } from '../../utils/diretorio';
 import { plural } from '../../utils/texto';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { caminho, hoje, inicial } from '../Agenda/consulta';
 import styles from './Diretorio.module.css';
 
@@ -44,6 +45,7 @@ export function Diretorio({
   leitura,
   institucional = INSTITUCIONAL_PADRAO,
 }: DiretorioProps) {
+  useTituloPagina('Unidades de saúde');
   const [busca, setBusca] = useState('');
   const [servico, setServico] = useState('');
   const [localidade, setLocalidade] = useState('');

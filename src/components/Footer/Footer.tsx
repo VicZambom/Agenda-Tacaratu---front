@@ -3,7 +3,7 @@ import {
   INSTITUCIONAL_PADRAO,
 } from '../../constants/institucional';
 import type { ConfiguracaoInstitucional } from '../../types/institucional';
-import { linkDoCanal } from '../../utils/canais';
+import { linkDoCanal, urlSegura } from '../../utils/canais';
 import { BrandLogo } from '../BrandLogo/BrandLogo';
 import { Icon } from '../Icon/Icon';
 import styles from './Footer.module.css';
@@ -135,13 +135,16 @@ export function Footer({ institucional = INSTITUCIONAL_PADRAO }: FooterProps) {
                   </li>
                 );
               })}
-              {links.map((link) => (
-                <li key={link.id}>
-                  <a className={styles.link} href={link.url}>
-                    {link.rotulo}
-                  </a>
-                </li>
-              ))}
+              {/* Confere de novo: o dado pode ter sido alterado fora do painel. */}
+              {links
+                .filter((link) => urlSegura(link.url))
+                .map((link) => (
+                  <li key={link.id}>
+                    <a className={styles.link} href={link.url}>
+                      {link.rotulo}
+                    </a>
+                  </li>
+                ))}
             </ul>
           </section>
         </div>
