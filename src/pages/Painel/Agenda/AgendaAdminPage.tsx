@@ -206,7 +206,12 @@ export function AgendaAdminPage() {
         <Skeleton cartoes={3} rotulo="Carregando a agenda" />
       ) : (
         <>
-          <p className={styles.contagem} role="status">
+          <p
+            className={styles.contagem}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {plural(
               lancamentos.length,
               'lançamento encontrado',
