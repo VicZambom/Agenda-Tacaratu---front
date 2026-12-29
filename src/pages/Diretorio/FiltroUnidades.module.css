@@ -1,0 +1,23 @@
+/* O valor em fluxo define a altura para o controle nativo, inclusive no zoom. */
+select.seletor {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+span.valor {
+  position: relative;
+  min-width: 0;
+  padding-left: min(var(--space-4), var(--agenda-gutter));
+  padding-right: calc(
+    min(var(--space-4), var(--agenda-gutter)) + var(--icon-size-md)
+  );
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  border-color: transparent;
+  background-clip: padding-box;
+}
+
+svg.seta {
+  right: min(var(--space-3), calc(var(--agenda-gutter) - var(--space-1)));
+}

@@ -1,33 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../components/Button/Button';
-import { ButtonLink } from '../../components/Button/ButtonLink';
-import { SelectField } from '../../components/Form/SelectField';
 import { TextField } from '../../components/Form/TextField';
 import { Icon } from '../../components/Icon/Icon';
-import { CANAIS } from '../../constants/canais';
-import { TIPOS_AVISO } from '../../constants/diretorio';
-import {
-  FINALIDADES_CONTATO,
-  horarioAtendimento,
-  INSTITUCIONAL_PADRAO,
-} from '../../constants/institucional';
-import type { CanalOficial } from '../../types/canais';
-import type { LeituraDiretorio, UnidadeDiretorio } from '../../types/diretorio';
-import type {
-  ConfiguracaoInstitucional,
-  FinalidadeContato,
-} from '../../types/institucional';
-import { linkDoCanal } from '../../utils/canais';
-import { formatarDataHora } from '../../utils/datas';
-import {
-  avisosVigentes,
-  filtrarDiretorio,
-  periodoAviso,
-  valoresUnicos,
-} from '../../utils/diretorio';
+import { INSTITUCIONAL_PADRAO } from '../../constants/institucional';
+import type { LeituraDiretorio } from '../../types/diretorio';
+import type { ConfiguracaoInstitucional } from '../../types/institucional';
+import { valoresUnicos } from '../../utils/diretorio';
 import { plural } from '../../utils/texto';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
-import { caminho, hoje, inicial } from '../Agenda/consulta';
+import { hoje } from '../Agenda/consulta';
+import {
+  buscarUnidades,
+  conferirFiltros,
+  lerRetorno,
+  semFiltros,
+} from './busca';
+import { CartaoUnidade } from './CartaoUnidade';
+import { Contatos } from './Contatos';
+import { FiltroUnidades } from './FiltroUnidades';
 import styles from './Diretorio.module.css';
 
 export interface DiretorioProps {
@@ -46,31 +36,62 @@ export function Diretorio({
   institucional = INSTITUCIONAL_PADRAO,
 }: DiretorioProps) {
   useTituloPagina('Unidades de saúde');
-  const [busca, setBusca] = useState('');
-  const [servico, setServico] = useState('');
-  const [localidade, setLocalidade] = useState('');
+  const [retorno] = useState(lerRetorno);
+  const [escolha, setFiltros] = useState(retorno?.filtros ?? semFiltros);
   const refBusca = useRef<HTMLInputElement>(null);
 
-  // Links como /unidades#contatos: rola até a seção depois de desenhar.
   useEffect(() => {
-    if (!location.hash) return;
-    const alvo = document.getElementById(
-      decodeURIComponent(location.hash.slice(1)),
-    );
-    alvo?.scrollIntoView();
-    alvo?.focus({ preventScroll: true });
-  }, []);
+    function restaurar(id?: string) {
+      if (id && leitura.estado === 'pronto') {
+        history.replaceState({ ...history.state, diretorio: null }, '');
+        const alvo =
+          document.getElementById('diretorio-aviso') ??
+          document.getElementById(id) ??
+          refBusca.current ??
+          document.getElementById('diretorio-vazio');
+        alvo?.focus({ preventScroll: true });
+        alvo?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      } else if (!id && location.hash) {
+        const alvo = document.getElementById(
+          decodeURIComponent(location.hash.slice(1)),
+        );
+        alvo?.scrollIntoView();
+        alvo?.focus({ preventScroll: true });
+      }
+    }
+    restaurar(retorno?.id);
+    // Ao voltar pelo cache de navegação, o componente continua montado.
+    function aoVoltar(evento: PageTransitionEvent) {
+      if (evento.persisted) restaurar(lerRetorno()?.id);
+    }
+    window.addEventListener('pageshow', aoVoltar);
+    return () => window.removeEventListener('pageshow', aoVoltar);
+  }, [leitura.estado, retorno]);
 
-  const todas = leitura.estado === 'pronto' ? leitura.unidades : [];
-  const filtradas = filtrarDiretorio(todas, { busca, servico, localidade });
+  const todas = useMemo(() => {
+    if (leitura.estado !== 'pronto') return [];
+    return leitura.unidades.map((u) => ({
+      ...u,
+      localidade: u.localidade?.trim() || 'Localidade não informada',
+      servicos: [
+        ...new Set((u.servicos ?? []).map((s) => s.trim()).filter(Boolean)),
+      ],
+    }));
+  }, [leitura]);
+  const servicos = valoresUnicos(todas.flatMap((u) => u.servicos));
+  const locais = valoresUnicos(todas.map((u) => u.localidade));
+  const { filtros, aviso } =
+    leitura.estado === 'pronto'
+      ? conferirFiltros(escolha, servicos, locais)
+      : { filtros: escolha, aviso: '' };
+  const { busca, servico, localidade } = filtros;
+  const filtradas = buscarUnidades(todas, filtros);
   const localidades = valoresUnicos(filtradas.map((u) => u.localidade));
   const filtrando = Boolean(busca.trim() || servico || localidade);
   const dia = hoje();
 
   const limpar = () => {
-    setBusca('');
-    setServico('');
-    setLocalidade('');
+    setFiltros(semFiltros);
     refBusca.current?.focus();
   };
 
@@ -119,8 +140,27 @@ export function Diretorio({
             ? 'Carregando as unidades…'
             : 'O diretório de unidades está indisponível no momento. Use os contatos abaixo.'}
         </p>
+      ) : todas.length === 0 ? (
+        <p
+          id="diretorio-vazio"
+          className={styles.estado}
+          role="status"
+          tabIndex={-1}
+        >
+          Nenhuma unidade foi publicada até o momento.
+        </p>
       ) : (
         <>
+          {aviso && (
+            <p
+              id="diretorio-aviso"
+              className={styles.estado}
+              role="status"
+              tabIndex={-1}
+            >
+              {aviso}
+            </p>
+          )}
           <div
             role="search"
             aria-label="Buscar unidades"
@@ -132,30 +172,26 @@ export function Diretorio({
               label="Buscar"
               type="search"
               value={busca}
-              onChange={setBusca}
-              dica="Nome da unidade, serviço ou bairro."
+              onChange={(busca) => setFiltros({ ...filtros, busca })}
+              dica="Nome da unidade, serviço, bairro ou localidade."
               iconeInicial={<Icon nome="buscar" tamanho="sm" />}
               autoComplete="off"
             />
-            <SelectField
+            <FiltroUnidades
               id="diretorio-servico"
               label="Serviço"
               value={servico}
-              onChange={setServico}
+              onChange={(servico) => setFiltros({ ...filtros, servico })}
               opcaoVazia="Todos os serviços"
-              opcoes={valoresUnicos(todas.flatMap((u) => u.servicos)).map(
-                (s) => ({ valor: s, rotulo: s }),
-              )}
+              opcoes={servicos}
             />
-            <SelectField
+            <FiltroUnidades
               id="diretorio-localidade"
               label="Localidade"
               value={localidade}
-              onChange={setLocalidade}
+              onChange={(localidade) => setFiltros({ ...filtros, localidade })}
               opcaoVazia="Todas as localidades"
-              opcoes={valoresUnicos(todas.map((u) => u.localidade)).map(
-                (l) => ({ valor: l, rotulo: l }),
-              )}
+              opcoes={locais}
             />
             {filtrando && (
               <div className={styles.limpar}>
@@ -184,10 +220,10 @@ export function Diretorio({
               <section
                 key={nomeLocalidade}
                 className={styles.grupo}
-                aria-labelledby={`local-${nomeLocalidade}`}
+                aria-labelledby={`local-${encodeURIComponent(nomeLocalidade)}`}
               >
                 <h2
-                  id={`local-${nomeLocalidade}`}
+                  id={`local-${encodeURIComponent(nomeLocalidade)}`}
                   className={styles.grupoTitulo}
                 >
                   <Icon nome="local" />
@@ -198,7 +234,11 @@ export function Diretorio({
                     .filter((u) => u.localidade === nomeLocalidade)
                     .map((u) => (
                       <li key={u.id}>
-                        <CartaoUnidade unidade={u} dia={dia} />
+                        <CartaoUnidade
+                          unidade={u}
+                          dia={dia}
+                          filtros={filtros}
+                        />
                       </li>
                     ))}
                 </ul>
@@ -210,213 +250,5 @@ export function Diretorio({
 
       <Contatos institucional={institucional} />
     </div>
-  );
-}
-
-function CartaoUnidade({
-  unidade,
-  dia,
-}: {
-  unidade: UnidadeDiretorio;
-  dia: string;
-}) {
-  const avisos = avisosVigentes(unidade, dia);
-  const telefone = linkDoCanal('telefone', unidade.telefone);
-  const idTitulo = `unidade-${unidade.id}`;
-  return (
-    <article className={styles.cartao} aria-labelledby={idTitulo}>
-      <h3 id={idTitulo} className={styles.nome}>
-        {unidade.nome}
-      </h3>
-
-      {avisos.length > 0 && (
-        <ul className={styles.avisos} aria-label="Avisos em vigor">
-          {avisos.map((aviso) => (
-            <li key={aviso.id} className={styles.aviso}>
-              <Icon nome={TIPOS_AVISO[aviso.tipo].icone} />
-              <div>
-                <strong>
-                  {TIPOS_AVISO[aviso.tipo].rotulo} {periodoAviso(aviso)}
-                </strong>
-                <p>{aviso.descricao}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <dl className={styles.dados}>
-        <div>
-          <dt>
-            <Icon nome="local" tamanho="sm" /> Endereço
-          </dt>
-          <dd>
-            {[unidade.endereco, unidade.bairro].filter(Boolean).join(', ')}
-            {unidade.pontoReferencia && (
-              <>
-                <br />
-                Referência: {unidade.pontoReferencia}
-              </>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>
-            <Icon nome="relogio" tamanho="sm" /> Horário
-          </dt>
-          <dd>{unidade.horarioFuncionamento}</dd>
-        </div>
-        <div>
-          <dt>
-            <Icon nome="telefone" tamanho="sm" /> Telefone
-          </dt>
-          <dd>
-            {telefone ? (
-              <a href={telefone}>{unidade.telefone}</a>
-            ) : (
-              unidade.telefone
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>
-            <Icon nome="lista" tamanho="sm" /> Serviços
-          </dt>
-          <dd>
-            <ul className={styles.servicos}>
-              {unidade.servicos.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-        {unidade.canais.length > 0 && (
-          <div>
-            <dt>
-              <Icon nome="mensagem" tamanho="sm" /> Outros canais
-            </dt>
-            <dd>
-              <ul className={styles.canais}>
-                {unidade.canais.map((canal) => (
-                  <li key={canal.id}>
-                    <Canal canal={canal} />
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        )}
-      </dl>
-
-      {unidade.rotaDescritiva && (
-        <div className={styles.rota}>
-          <h4>Como chegar</h4>
-          <p>{unidade.rotaDescritiva}</p>
-        </div>
-      )}
-
-      <div className={styles.rodape}>
-        <p className={styles.atualizacao}>
-          Informação atualizada em {formatarDataHora(unidade.atualizadoEm)} por{' '}
-          {unidade.responsavel}.
-        </p>
-        <ButtonLink
-          variant="outline"
-          href={caminho({ ...inicial, unidade: unidade.id })}
-          className={styles.semImpressao}
-        >
-          Ver agenda<span className="sr-only"> de {unidade.nome}</span>
-        </ButtonLink>
-      </div>
-    </article>
-  );
-}
-
-/** Canal com link (quando houver) e indicação de validação pela SMS. */
-function Canal({ canal, rotulo }: { canal: CanalOficial; rotulo?: string }) {
-  const href = linkDoCanal(canal.tipo, canal.valor);
-  const nome = rotulo ?? CANAIS[canal.tipo].rotulo;
-  const site = canal.tipo === 'portal' || canal.tipo === 'rede-social';
-  return (
-    <span className={styles.canal}>
-      {site && href ? (
-        <a href={href}>{nome}</a>
-      ) : (
-        <span>
-          <strong>{nome}:</strong>{' '}
-          {href ? <a href={href}>{canal.valor}</a> : canal.valor}
-        </span>
-      )}
-      {canal.validadoSMS && (
-        <span className={styles.validado}>
-          <Icon nome="verificado" tamanho="sm" />
-          Canal oficial confirmado pela Secretaria
-        </span>
-      )}
-    </span>
-  );
-}
-
-const ORDEM_FINALIDADES: FinalidadeContato[] = [
-  'atendimento',
-  'ouvidoria',
-  'denuncia',
-];
-
-/** RF-040 — Contatos institucionais e canais de ouvidoria e de denúncia. */
-function Contatos({
-  institucional,
-}: {
-  institucional: ConfiguracaoInstitucional;
-}) {
-  const { orgao, contatos } = institucional;
-  const telefone = linkDoCanal('telefone', orgao.telefone);
-  return (
-    <section
-      id="contatos"
-      tabIndex={-1}
-      className={styles.contatos}
-      aria-labelledby="titulo-contatos"
-    >
-      <h2 id="titulo-contatos">Contatos, ouvidoria e denúncia</h2>
-      <div className={styles.contatosGrade}>
-        <div className={styles.contatoBloco}>
-          <h3>{orgao.nome}</h3>
-          <address>
-            {orgao.endereco}
-            <br />
-            {orgao.diasAtendimento}, das {horarioAtendimento(orgao)}
-            <br />
-            Telefone:{' '}
-            {telefone ? (
-              <a href={telefone}>{orgao.telefone}</a>
-            ) : (
-              orgao.telefone
-            )}
-            <br />
-            E-mail: <a href={`mailto:${orgao.email}`}>{orgao.email}</a>
-          </address>
-        </div>
-        {ORDEM_FINALIDADES.map((finalidade) => {
-          const lista = contatos.filter((c) => c.finalidade === finalidade);
-          if (lista.length === 0) return null;
-          return (
-            <div key={finalidade} className={styles.contatoBloco}>
-              <h3>{FINALIDADES_CONTATO[finalidade].rotulo}</h3>
-              <p className={styles.dica}>
-                {FINALIDADES_CONTATO[finalidade].descricao}
-              </p>
-              <ul className={styles.canais}>
-                {lista.map((contato) => (
-                  <li key={contato.id}>
-                    <Canal canal={contato} rotulo={contato.rotulo} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
-    </section>
   );
 }
