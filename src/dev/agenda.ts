@@ -1,6 +1,7 @@
 import type { AgendaProps } from '../pages/Agenda/Agenda';
 import { hoje, somarDias, type Lancamento } from '../pages/Agenda/consulta.ts';
 import { unidades } from './unidades.ts';
+import { especialidades } from './especialidades.ts';
 
 const referencia = new Date();
 const dia = hoje(referencia);
@@ -157,11 +158,7 @@ const itens = [
 const agenda: AgendaProps = {
   catalogo: {
     unidades,
-    especialidades: [
-      { id: 'e1', nome: 'Enfermagem' },
-      { id: 'e2', nome: 'Odontologia' },
-      { id: 'e3', nome: 'Clínica geral' },
-    ],
+    especialidades,
     bairros: Array.from(
       new Set(itens.flatMap(({ bairro }) => (bairro ? [bairro] : []))),
       (nome) => ({ id: nome, nome }),
@@ -177,5 +174,8 @@ const agenda: AgendaProps = {
     };
   },
 };
+
+/** Lançamentos de exemplo; o painel (T-19) parte deles. */
+export { itens as lancamentosExemplo };
 
 export const dados = { agenda };

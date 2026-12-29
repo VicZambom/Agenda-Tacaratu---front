@@ -210,3 +210,22 @@ volta a aceitar a senha de demonstração.
   `agenda-tacaratu:mock-diretorio:v1` e `agenda-tacaratu:mock-configuracoes:v1`
   (só informação pública). Em desenvolvimento, o site público lê o que foi
   salvo no painel; recarregue a página para ver.
+
+## 10. Gestão administrativa da agenda (T-19)
+
+| Tela                              | Endereço                                     | Requisitos                     |
+| --------------------------------- | -------------------------------------------- | ------------------------------ |
+| T-19 Gestão da agenda (listagem)  | `/painel/agenda`                             | RF-014, RF-016, RF-058         |
+| T-19 Cadastro e edição de horário | `/painel/agenda/novo`, `/painel/agenda/<id>` | RF-014, RF-015, RF-016, RF-058 |
+
+- **Quem pode o quê:** cadastrar, editar, reagendar e cancelar lançamentos exige
+  "Criar e editar" na Agenda (perfil Editor). Revisor e Aprovador visualizam em
+  modo leitura.
+- **Unidades e serviços:** a seleção de unidade vem do Diretório (T-20),
+  preenchendo automaticamente os serviços da unidade e o endereço inicial.
+- **Cancelamento, reagendamento e histórico:** cancelar exige motivo obrigatório
+  e bloqueia novas edições; cada alteração fica registrada no histórico interno
+  (não exposto na agenda pública `/agenda`).
+- **Dados de demonstração:** `localStorage`, chave
+  `agenda-tacaratu:mock-agenda:v1` (somente lançamentos de exemplo). Em
+  desenvolvimento, `/agenda` reflete o que foi salvo no painel.

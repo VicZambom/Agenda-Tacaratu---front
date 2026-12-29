@@ -59,6 +59,16 @@ const UsuarioFormPage = lazy(() =>
     default: m.UsuarioFormPage,
   })),
 );
+const AgendaAdminPage = lazy(() =>
+  import('../pages/Painel/Agenda/AgendaAdminPage').then((m) => ({
+    default: m.AgendaAdminPage,
+  })),
+);
+const LancamentoFormPage = lazy(() =>
+  import('../pages/Painel/Agenda/LancamentoFormPage').then((m) => ({
+    default: m.LancamentoFormPage,
+  })),
+);
 const DiretorioPage = lazy(() =>
   import('../pages/Painel/Diretorio/DiretorioPage').then((m) => ({
     default: m.DiretorioPage,
@@ -95,7 +105,6 @@ const MODULOS_EM_CONSTRUCAO: Record<
 > = {
   conteudos: { modulo: 'conteudos', titulo: 'Conteúdos', tela: 'T-15' },
   campanhas: { modulo: 'campanhas', titulo: 'Campanhas', tela: 'T-18' },
-  agenda: { modulo: 'agenda', titulo: 'Gestão da agenda', tela: 'T-19' },
   pedidos: {
     modulo: 'pedidos',
     titulo: 'Pedidos de agendamento',
@@ -150,6 +159,27 @@ function paginaDoPainel(caminho: string): PaginaPainel {
       // key: ao trocar de usuário, o formulário começa do zero
       elemento: <UsuarioFormPage key={item} id={decodeURIComponent(item)} />,
       permissao: { modulo: 'usuarios' },
+    };
+  }
+
+  // T-19 — Gestão da agenda (RF-016 / RF-058 / RF-014)
+  if (secao === 'agenda' && partes.length <= 2) {
+    if (!item) {
+      return {
+        elemento: <AgendaAdminPage />,
+        permissao: { modulo: 'agenda' },
+      };
+    }
+    if (item === 'novo') {
+      return {
+        elemento: <LancamentoFormPage />,
+        permissao: { modulo: 'agenda', acao: 'editar' },
+      };
+    }
+    return {
+      // key: ao trocar de lançamento, o formulário começa do zero
+      elemento: <LancamentoFormPage key={item} id={decodeURIComponent(item)} />,
+      permissao: { modulo: 'agenda' },
     };
   }
 
