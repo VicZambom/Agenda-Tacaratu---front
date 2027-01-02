@@ -68,6 +68,10 @@ export function SchedulingSteps() {
           </div>
         </div>
         <p className={styles.inPersonNote}>
+          <strong>Já fez um pedido?</strong>{' '}
+          <a href="/acompanhar">Acompanhe pelo número do protocolo</a>.
+        </p>
+        <p className={styles.inPersonNote}>
           <strong>Prefere marcar pessoalmente?</strong> Se tiver dificuldade com
           o site ou estiver sem internet, vá direto ao posto de saúde (UBS) da
           sua região.

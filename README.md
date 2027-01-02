@@ -229,3 +229,33 @@ volta a aceitar a senha de demonstração.
 - **Dados de demonstração:** `localStorage`, chave
   `agenda-tacaratu:mock-agenda:v1` (somente lançamentos de exemplo). Em
   desenvolvimento, `/agenda` reflete o que foi salvo no painel.
+
+## 11. Acompanhamento do pedido de agendamento (T-25)
+
+| Tela                          | Endereço      | Requisitos                          |
+| ----------------------------- | ------------- | ----------------------------------- |
+| T-25 Acompanhamento do pedido | `/acompanhar` | RF-093, RF-095, RF-096, RNF-LGPD-14 |
+
+- **O que mostra:** protocolo, situação atual (enviado, em análise, confirmado,
+  recusado, encaminhado para outro canal, cancelado ou prazo vencido), prazo de
+  resposta, data da última atualização, resposta da unidade, justificativa da
+  recusa, canal de redirecionamento, andamento e canal oficial da unidade.
+- **Proteção dos dados:** o pedido só abre com o protocolo **e** os 4 últimos
+  números do telefone. A mesma mensagem aparece para protocolo inexistente e
+  dígitos errados; depois de 5 erros a consulta pausa por 5 minutos. Nada vai
+  para o endereço da página nem fica salvo no aparelho, o telefone aparece
+  mascarado e a tela esconde o pedido após 10 minutos sem uso.
+- **API sugerida:** `POST /api/pedidos/consulta` com `{ protocolo, digitos }`
+  no corpo (nunca na URL). O servidor também deve limitar as tentativas.
+- **Dados de demonstração (só em desenvolvimento, fora do build):** pedidos
+  fictícios em `src/dev/pedidos.ts`. Teste com:
+
+| Protocolo         | 4 dígitos | Situação                     |
+| ----------------- | --------- | ---------------------------- |
+| `TAC-2026-000101` | `1111`    | Em análise                   |
+| `TAC-2026-000102` | `2222`    | Confirmado                   |
+| `TAC-2026-000103` | `3333`    | Recusado (com justificativa) |
+| `TAC-2026-000104` | `4444`    | Encaminhado para outro canal |
+| `TAC-2026-000105` | `5555`    | Prazo vencido                |
+| `TAC-2026-000106` | `6666`    | Enviado                      |
+| `TAC-2026-000107` | `7777`    | Cancelado                    |

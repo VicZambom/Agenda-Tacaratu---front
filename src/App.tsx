@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
 import { useAccessibility } from './hooks/useAccessibility';
+import type { AcompanhamentoProps } from './pages/Acompanhamento/Acompanhamento';
 import type { AgendaProps } from './pages/Agenda/Agenda';
 import {
   vigente,
@@ -26,6 +27,12 @@ const Diretorio = lazy(() =>
   })),
 );
 
+const Acompanhamento = lazy(() =>
+  import('./pages/Acompanhamento/Acompanhamento').then((modulo) => ({
+    default: modulo.Acompanhamento,
+  })),
+);
+
 const AuthPromptModal = lazy(() =>
   import('./components/AuthPromptModal/AuthPromptModal').then((modulo) => ({
     default: modulo.AuthPromptModal,
@@ -45,6 +52,8 @@ interface AppProps {
   institucional?: ConfiguracaoInstitucional;
   /** Diretório público de unidades (T-08). */
   diretorio?: LeituraDiretorio;
+  /** Acompanhamento do pedido de agendamento (T-25). */
+  acompanhamento?: AcompanhamentoProps;
 }
 export function App({
   agenda = publica,
@@ -53,12 +62,14 @@ export function App({
   linkConta,
   institucional,
   diretorio = { estado: 'indisponivel' },
+  acompanhamento,
 }: AppProps) {
   const controles = useAccessibility();
   const [acesso, setAcesso] = useState(false);
   const fechar = useCallback(() => setAcesso(false), []);
   const interna = /^\/agenda(?:\/[^/]+)?\/?$/.test(location.pathname);
   const paginaDiretorio = /^\/unidades\/?$/.test(location.pathname);
+  const paginaAcompanhamento = /^\/acompanhar\/?$/.test(location.pathname);
   return (
     <div className={styles.page}>
       <Header
@@ -94,6 +105,20 @@ export function App({
               }
             >
               <Diretorio leitura={diretorio} institucional={institucional} />
+            </Suspense>
+          ) : paginaAcompanhamento ? (
+            <Suspense
+              fallback={
+                <div
+                  className={styles.loading}
+                  role="status"
+                  aria-live="polite"
+                >
+                  Carregando o acompanhamento do pedido…
+                </div>
+              }
+            >
+              <Acompanhamento {...acompanhamento} />
             </Suspense>
           ) : (
             <Home
