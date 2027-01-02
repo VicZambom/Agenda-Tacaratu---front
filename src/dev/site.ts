@@ -5,6 +5,7 @@ import { lerConfiguracaoSalva } from '../services/configuracoesService';
 import { lerDiretorioSalvo } from '../services/diretorioService';
 import type { LeituraDiretorio } from '../types/diretorio';
 import { especialidades } from './especialidades';
+import { consultarPedido } from './pedidos';
 
 /**
  * Dados do site público em desenvolvimento: o que a equipe salvou no painel
@@ -73,4 +74,6 @@ export const dados = {
   institucional: lerConfiguracaoSalva(),
   diretorio,
   agenda,
+  // Pedidos fictícios (T-25); na produção, POST /api/pedidos/consulta.
+  acompanhamento: { consultar: consultarPedido },
 };
